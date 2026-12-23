@@ -23,33 +23,24 @@ interface NavbarClientProps {
   social: SocialLink[];
 }
 
-function overLightSection() {
-  // The bar itself is click-through (only its controls are not), so this sees the section beneath.
-  const el = document.elementFromPoint(window.innerWidth * 0.3, 6);
-  return Boolean(el?.closest('.theme-ink, [data-chrome="light"]'));
-}
-
 function useHeaderState() {
-  const [state, setState] = useState({ solid: false, hidden: false, overDark: false });
+  const [state, setState] = useState({ scrolled: false, overDark: false });
   const pathname = usePathname();
-
   useEffect(() => {
-    let lastY = window.scrollY;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const y = window.scrollY;
-      const solid = y > 24;
-      const hidden = solid && y > lastY && y > 320;
-      lastY = y;
-      const overDark = !solid && overLightSection();
-      setState((p) => (p.solid === solid && p.hidden === hidden && p.overDark === overDark ? p : { solid, hidden, overDark }));
+      const scrolled = window.scrollY > 24;
+      // The bar is click-through, so this sees the section beneath it.
+      const el = document.elementFromPoint(window.innerWidth * 0.3, 6);
+      const overDark = Boolean(el?.closest('.theme-ink, [data-chrome="light"]'));
+      setState((p) => (p.scrolled === scrolled && p.overDark === overDark ? p : { scrolled, overDark }));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
-    const settle = window.setTimeout(update, 600); // after the new page has painted
+    const settle = window.setTimeout(update, 600);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -59,74 +50,62 @@ function useHeaderState() {
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);
-
   return state;
 }
 
 export default function NavbarClient({ info, quickLinks, nav, social }: NavbarClientProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { solid, hidden, overDark } = useHeaderState();
-
-  const tone = solid ? "bg-brand-ivory/95 text-brand-dark backdrop-blur-md border-b border-brand-dark/10" : overDark ? "text-brand-ivory" : "text-brand-dark";
+  const { scrolled, overDark } = useHeaderState();
 
   return (
     <>
-      <header
-        className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-[transform,background-color,color] duration-500 ${tone} ${
-          hidden && !menuOpen ? "-translate-y-full focus-within:translate-y-0" : "translate-y-0"
+      {/* Transparent over the hero (sits inside its glass frame); turns into a dark-glass bar once the page scrolls. */}
+      <header className={`fixed inset-x-0 top-0 z-40 px-4 md:px-8 transition-all duration-500 ${
+          scrolled ? "bg-white shadow-sm pt-1 pb-1" : "pointer-events-none pt-3 md:pt-5"
         }`}
       >
-        <div className="flex items-center justify-between gap-6 h-[4.5rem] md:h-24 px-5 md:px-[3.2vw]">
-          <Link href="/" aria-label={`${info.name} - home`} className="pointer-events-auto leading-none shrink-0">
+        <div
+          className={`pointer-events-auto mx-auto flex max-w-[88rem] items-center justify-between gap-6 py-2 pl-2 pr-3 md:pr-4 transition-all duration-500 ${
+            scrolled ? "text-golden-blue" : overDark ? "text-tulip-white" : "text-golden-blue"
+          }`}
+        >
+          <Link href="/" aria-label={`${info.name} - home`} className="leading-none shrink-0">
             {info.logo ? (
-              // The CMS has one (dark grey + gold) logo, so over a dark hero it is turned into a plain
-              // white mark; on the solid bar and on light pages it keeps its own colours.
-              <Image
-                src={info.logo}
-                alt=""
-                width={605}
-                height={412}
-                priority
-                className={`h-16 md:h-20 w-auto transition-[filter] duration-500 ${!solid && overDark ? "brightness-0 invert" : ""}`}
-              />
+              <span className="flex items-center justify-center px-3 py-1">
+                <Image src={info.logo} alt="" width={605} height={412} priority className="h-11 md:h-14 w-auto" />
+              </span>
             ) : (
-              <>
-                <span className="block section-label text-[0.55rem]! tracking-[0.34em]! opacity-70 mb-1">Hotel · {info.address.city}</span>
-                <span className="block display-caps text-[1.7rem] md:text-[2rem]">{info.shortName}</span>
-              </>
+              <span className="block display-caps text-[1.4rem] md:text-[1.7rem] pl-4">{info.shortName}</span>
             )}
           </Link>
 
-          <nav aria-label="Primary" className="pointer-events-auto hidden lg:flex items-center gap-10">
-            {quickLinks.map((l) => (
-              <MenuLink
-                key={l.href}
-                href={l.href}
-                external={l.external}
-                className="section-label text-[0.62rem]! tracking-[0.22em]! opacity-75 hover:opacity-100 transition-opacity"
-                activeClassName="opacity-100! underline underline-offset-[0.6em] decoration-1"
-              >
-                {l.label}
-              </MenuLink>
-            ))}
-          </nav>
-
-          <div className="pointer-events-auto flex items-center gap-3 md:gap-5">
+          <div className="flex items-center gap-3 md:gap-6">
+            <nav aria-label="Primary" className="hidden lg:flex items-center gap-8 mr-2">
+              {quickLinks.map((l) => (
+                <MenuLink
+                  key={l.href}
+                  href={l.href}
+                  external={l.external}
+                  className={`text-base font-medium opacity-80 hover:opacity-100 transition-all ${scrolled ? "" : "hover:text-tulip-yellow-light"}`}
+                  activeClassName={`opacity-100! ${scrolled ? "text-golden-blue font-semibold" : "text-tulip-yellow-light"}`}
+                >
+                  {l.label}
+                </MenuLink>
+              ))}
+            </nav>
             <Link
               href="/rooms"
-              className={`section-label text-[0.6rem]! tracking-[0.16em]! whitespace-nowrap rounded-full px-4 py-3 md:px-7 md:tracking-[0.2em]! transition-opacity hover:opacity-80 ${
-                overDark ? "bg-brand-ivory text-brand-dark" : "bg-brand-dark text-brand-ivory"
-              }`}
+              className="whitespace-nowrap rounded-lg bg-golden-blue px-5 py-2.5 text-base font-semibold text-tulip-white transition-colors hover:bg-golden-blue-alt"
             >
               Book now
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="grid gap-[7px] w-9 py-2 justify-items-end"
+              className="grid gap-[6px] w-10 h-10 place-content-center justify-items-end rounded-lg bg-golden-blue text-tulip-white hover:bg-golden-blue-alt transition-colors"
             >
-              <span className="block h-px w-full bg-current" />
-              <span className="block h-px w-2/3 bg-current" />
+              <span className="block h-0.5 w-5 rounded-full bg-current" />
+              <span className="block h-0.5 w-3 rounded-full bg-current" />
             </button>
           </div>
         </div>

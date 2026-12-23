@@ -3,7 +3,7 @@ import { getSiteInfo } from "@/lib/data";
 export default async function MapEmbed() {
   const { address } = await getSiteInfo();
   return (
-    <div className="h-80 md:h-full min-h-80 w-full bg-brand-sand">
+    <div className="h-80 md:h-full min-h-80 w-full bg-mist-deep">
       <iframe
         src={address.mapEmbedUrl}
         title="Hotel location map"

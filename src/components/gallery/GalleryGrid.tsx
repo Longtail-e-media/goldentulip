@@ -49,7 +49,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
             <button
               key={`${img.src}-${i}`}
               onClick={() => setLightboxIndex(i)}
-              className="img-zoom relative aspect-4/5 overflow-hidden block bg-brand-sand"
+              className="img-zoom relative aspect-4/5 overflow-hidden block bg-mist-deep"
             >
               <PhotoFrame src={img.src} alt={img.title} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
             </button>
@@ -58,7 +58,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
       </div>
 
       {lightboxIndex !== null && filtered[lightboxIndex] && (
-        <div className="fixed inset-0 z-50 bg-brand-dark/95 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-golden-blue/95 flex items-center justify-center p-4">
           <button
             onClick={() => setLightboxIndex(null)}
             aria-label="Close"

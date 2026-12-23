@@ -20,17 +20,17 @@ export default function BlogList({ posts }: BlogListProps) {
       <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw] grid md:grid-cols-3 gap-x-10 gap-y-16 md:gap-y-24">
         {posts.map((post) => (
           <article key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="img-zoom block relative aspect-4/5 overflow-hidden bg-brand-sand">
+            <Link href={`/blog/${post.slug}`} className="img-zoom block relative aspect-4/5 overflow-hidden bg-mist-deep">
               <PhotoFrame src={post.image} alt={post.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
             </Link>
             <div className="pt-6">
-              <p className="section-label text-[0.6rem]! opacity-60 mb-3">
+              <p className="section-label text-base! opacity-60 mb-3">
                 {new Date(post.date).toLocaleDateString("en-US", { day: "2-digit", month: "short", year: "numeric" })}
               </p>
               <h2 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mb-4">
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
-              <p className="text-xs opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
+              <p className="text-base opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
               <Link href={`/blog/${post.slug}`} className="btn-secondary">
                 Read More
               </Link>

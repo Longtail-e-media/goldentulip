@@ -4,12 +4,8 @@ import { useState } from "react";
 import DateRangePicker from "@/components/ui/DateRangePicker";
 import { links } from "@/config/site";
 
-interface BookingWidgetProps {
-  className?: string;
-  floating?: boolean;
-}
-
-export default function BookingWidget({ className = "", floating = false }: BookingWidgetProps) {
+// Frosted-glass booking card for the hero (dark glass, light text), like a floating reservation panel.
+export default function BookingWidget({ className = "" }: { className?: string }) {
   const [guests, setGuests] = useState(2);
 
   return (
@@ -18,16 +14,18 @@ export default function BookingWidget({ className = "", floating = false }: Book
       method="GET"
       target="_blank"
       rel="noopener noreferrer"
-      className={`relative ${
-        floating
-          ? "theme-ivory"
-          : "theme-sand"
-      } rounded-3xl md:rounded-full p-5 md:py-3 md:pl-10 md:pr-3 flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-8 ${className}`}
+      className={`relative rounded-[1.75rem] border border-white/15 bg-black/35 p-6 text-white backdrop-blur-xl flex flex-col gap-5 ${className}`}
     >
       <input type="hidden" name="hotel_code" value={links.hotelCode} />
-      <DateRangePicker placement={floating ? "above" : "below"} />
-      <label className="w-full md:w-28 flex flex-col gap-1">
-        <span className="section-label text-[0.6rem] text-brand-muted">Guests</span>
+      <div>
+        <p className="section-label text-base! tracking-[0.28em]! text-tulip-yellow-light mb-2">Reservations</p>
+        <p className="text-2xl font-light leading-tight">Book your stay</p>
+      </div>
+      <div className="flex gap-4">
+        <DateRangePicker placement="above" />
+      </div>
+      <label className="flex flex-col gap-1">
+        <span className="section-label text-base opacity-60">Guests</span>
         <input
           type="number"
           aria-label="Guests"
@@ -36,10 +34,13 @@ export default function BookingWidget({ className = "", floating = false }: Book
           max={10}
           value={guests}
           onChange={(e) => setGuests(Number(e.target.value))}
-          className="border-b border-brand-divider bg-transparent py-2 text-sm text-brand-charcoal outline-none focus:border-gold"
+          className="border-b border-white/25 bg-transparent py-2 text-base outline-none focus:border-white"
         />
       </label>
-      <button type="submit" className="btn-primary justify-center whitespace-nowrap">
+      <button
+        type="submit"
+        className="rounded-full bg-white py-3.5 text-base font-medium uppercase tracking-[0.2em] text-golden-blue transition-colors hover:bg-tulip-yellow-light"
+      >
         Check Availability
       </button>
     </form>

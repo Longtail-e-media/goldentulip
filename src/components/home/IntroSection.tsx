@@ -14,34 +14,39 @@ export default async function IntroSection() {
   const title = about?.title ?? "A Warm Welcome, Every Time You Stay";
 
   return (
-    <section className="theme-ivory pt-28 md:pt-24 pb-20 md:pb-24">
-      <div className="max-w-5xl mx-auto px-6 text-center">
-        <p className="section-label mb-8 md:mb-10">About Us</p>
-        <ScrollReveal as="h2" className="section-title text-[clamp(2.5rem,6.4vw,6.25rem)]!">
-          {title}
-        </ScrollReveal>
-        <div className="mt-10 md:mt-14 mx-auto max-w-xl space-y-4 subtitle opacity-75">
-          {paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+    <section className="theme-ink py-24 md:py-36">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+        <div>
+          <p className="section-label text-tulip-yellow mb-8 flex items-center gap-4">
+            <span className="h-px w-12 bg-tulip-yellow" />
+            About Us
+          </p>
+          <ScrollReveal as="h2" variant="cream" className="section-title  !leading-15 text-[clamp(2.5rem,5.5vw,3.5rem)]!">
+            {title}
+          </ScrollReveal>
+          <div className="mt-10 max-w-lg space-y-4 opacity-80">
+            {paragraphs.map((p) => (
+              <p className="text-[1.3rem]" key={p}>{p}</p>
+            ))}
+          </div>
+          <Link href="/about" className="btn-primary-light mt-10 hover:bg-tulip-yellow! hover:border-tulip-yellow!">
+            Read More
+          </Link>
         </div>
-        <Link href="/about" className="btn-secondary mt-10 md:mt-12">
-          Read More
-        </Link>
-      </div>
 
-      {images.length > 0 && (
-        <div className="max-w-6xl mx-auto px-6 mt-20 md:mt-32 grid grid-cols-3 gap-3 md:gap-10 items-end">
-          {images.map((src, i) => (
-            <div
-              key={src}
-              className={`relative ${i === 1 ? "arch aspect-3/5" : i === 0 ? "frame-leaf aspect-3/4" : "frame-leaf-r aspect-3/4"}`}
-            >
-              <PhotoFrame src={src} alt={name} fill sizes="(min-width: 1024px) 30vw, 33vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-      )}
+        {images.length > 0 && (
+          <div className="grid grid-cols-2 gap-4 md:gap-6 items-center">
+            {images.map((src, i) => (
+              <div
+                key={src}
+                className={`relative ${i === 0 ? "arch aspect-3/5 row-span-2" : i === 1 ? "frame-leaf aspect-square" : "frame-pill aspect-square"}`}
+              >
+                <PhotoFrame src={src} alt={name} fill sizes="(min-width: 1024px) 25vw, 45vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -31,7 +31,7 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <p className="section-label text-[0.68rem]!">
+      <p className="section-label text-base!">
         Thank you for reaching out &mdash; we&apos;ll get back to you shortly.
       </p>
     );
@@ -46,7 +46,7 @@ export default function ContactForm() {
             placeholder="Full Name"
             className="field"
           />
-          {errors.name && <p className="text-xs text-maroon mt-1">{errors.name.message}</p>}
+          {errors.name && <p className="text-base text-golden-blue-alt mt-1">{errors.name.message}</p>}
         </div>
         <div>
           <input
@@ -54,7 +54,7 @@ export default function ContactForm() {
             placeholder="Phone Number"
             className="field"
           />
-          {errors.phone && <p className="text-xs text-maroon mt-1">{errors.phone.message}</p>}
+          {errors.phone && <p className="text-base text-golden-blue-alt mt-1">{errors.phone.message}</p>}
         </div>
       </div>
       <div>
@@ -63,7 +63,7 @@ export default function ContactForm() {
           placeholder="Email Address"
           className="field"
         />
-        {errors.email && <p className="text-xs text-maroon mt-1">{errors.email.message}</p>}
+        {errors.email && <p className="text-base text-golden-blue-alt mt-1">{errors.email.message}</p>}
       </div>
       <div>
         <textarea
@@ -72,7 +72,7 @@ export default function ContactForm() {
           rows={5}
           className="field resize-none"
         />
-        {errors.message && <p className="text-xs text-maroon mt-1">{errors.message.message}</p>}
+        {errors.message && <p className="text-base text-golden-blue-alt mt-1">{errors.message.message}</p>}
       </div>
       <button type="submit" disabled={isSubmitting} className="btn-primary mt-4">
         {isSubmitting ? "Sending..." : "Send Message"}

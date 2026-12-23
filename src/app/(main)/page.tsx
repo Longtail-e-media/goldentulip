@@ -32,7 +32,7 @@ export default async function Home() {
     <main id="main-content" className="flex flex-col">
       <HeroSection slideshow={slideshow} />
       <IntroSection />
-      <ExperienceMarquee />
+      {/* <ExperienceMarquee /> */}
       <RoomsPreview />
       {feature && (
         <FacilitiesTabs
@@ -43,8 +43,7 @@ export default async function Home() {
       <Amenities />
       <NearbyAttractionsSection />
       <Testimonials testimonials={testimonials} />
-      <LatestNews />
-      <CtaBand />
+      {/* <LatestNews /> */}
     </main>
   );
 }

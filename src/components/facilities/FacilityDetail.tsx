@@ -18,7 +18,7 @@ export default function FacilityDetail({ facility }: FacilityDetailProps) {
       />
       <section className="theme-ivory pb-24 md:pb-40">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="frame-pill relative mx-auto aspect-square w-full max-w-[13rem] bg-brand-sand mb-14 md:mb-20">
+          <div className="frame-pill relative mx-auto aspect-square w-full max-w-[13rem] bg-mist-deep mb-14 md:mb-20">
             <PhotoFrame
               src={facility.images[0]}
               alt={facility.title}

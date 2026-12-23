@@ -18,11 +18,11 @@ export default function SocialLinks({ links, className = "" }: { links: SocialLi
             title={l.title}
             className={
               l.icon
-                ? "grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white hover:text-brand-dark transition-colors"
-                : "section-label text-[0.62rem]! tracking-[0.2em]! px-2 hover:opacity-60 transition-opacity"
+                ? "grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white hover:text-golden-blue transition-colors"
+                : "section-label text-base! tracking-[0.2em]! px-2 hover:opacity-60 transition-opacity"
             }
           >
-            {l.icon ? <i className={`${l.icon} text-[0.95rem]`} aria-hidden="true" /> : l.title}
+            {l.icon ? <i className={`${l.icon} text-base`} aria-hidden="true" /> : l.title}
           </a>
         </li>
       ))}

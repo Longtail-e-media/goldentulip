@@ -10,7 +10,7 @@ export default function MobileBar({ items }: { items: NavItem[] }) {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 md:hidden bg-brand-ivory/95 text-brand-dark backdrop-blur-md border-t border-brand-dark/10 pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-40 md:hidden bg-tulip-white/95 text-golden-blue backdrop-blur-md border-t border-golden-blue/10 pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="list-unstyled flex">
         {items.map((item) => (
@@ -18,7 +18,7 @@ export default function MobileBar({ items }: { items: NavItem[] }) {
             <MenuLink
               href={item.href}
               external={item.external}
-              className="flex h-16 flex-col items-center justify-center gap-1.5 section-label text-[0.58rem]! tracking-[0.16em]! opacity-70"
+              className="flex h-16 flex-col items-center justify-center gap-1.5 section-label text-base! tracking-[0.16em]! opacity-70"
               activeClassName="opacity-100!"
             >
               {item.image && (

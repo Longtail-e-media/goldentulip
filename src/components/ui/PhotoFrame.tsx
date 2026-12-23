@@ -23,11 +23,11 @@ export default function PhotoFrame({ src, alt, fill, sizes, priority, className 
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-linear-to-br from-brand-cream-alt to-gold/15 ${
+        className={`flex items-center justify-center bg-linear-to-br from-brand-cream-alt to-tulip-yellow/15 ${
           fill ? "absolute inset-0" : "w-full h-full"
         } ${className}`}
       >
-        <ImageIcon className="w-8 h-8 text-gold/50" aria-hidden="true" />
+        <ImageIcon className="w-8 h-8 text-tulip-yellow/50" aria-hidden="true" />
       </div>
     );
   }

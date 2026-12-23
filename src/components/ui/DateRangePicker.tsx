@@ -55,7 +55,7 @@ function Month({ first, today, start, end, shownEnd, onPick, onHover }: MonthPro
       <p className="display-caps text-center text-[1.5rem] mb-4">
         {first.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
       </p>
-      <div className="grid grid-cols-7 text-center section-label text-[0.58rem]! opacity-50 mb-2">
+      <div className="grid grid-cols-7 text-center section-label text-base! opacity-50 mb-2">
         {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
           <span key={i}>{d}</span>
         ))}
@@ -71,11 +71,11 @@ function Month({ first, today, start, end, shownEnd, onPick, onHover }: MonthPro
           const past = s < today;
           const band =
             hasRange && s > start && s < shownEnd
-              ? "bg-brand-sand"
+              ? "bg-mist-deep"
               : hasRange && isStart
-                ? "bg-brand-sand rounded-l-full"
+                ? "bg-mist-deep rounded-l-full"
                 : hasRange && s === shownEnd
-                  ? "bg-brand-sand rounded-r-full"
+                  ? "bg-mist-deep rounded-r-full"
                   : "";
           return (
             <div key={s} className={`flex justify-center ${band}`}>
@@ -86,17 +86,17 @@ function Month({ first, today, start, end, shownEnd, onPick, onHover }: MonthPro
                 onMouseEnter={() => onHover(s)}
                 aria-label={parse(s).toLocaleDateString("en-GB", { dateStyle: "full" })}
                 aria-pressed={isStart || isEnd}
-                className={`relative w-10 h-10 rounded-full text-[0.8rem] transition-colors ${
+                className={`relative w-10 h-10 rounded-full text-base transition-colors ${
                   isStart || isEnd
-                    ? "bg-brand-dark text-brand-ivory"
+                    ? "bg-golden-blue text-tulip-white"
                     : past
                       ? "opacity-25"
-                      : "hover:bg-brand-dark/10"
+                      : "hover:bg-golden-blue/10"
                 }`}
               >
                 {i + 1}
                 {s === today && !(isStart || isEnd) && (
-                  <span className="absolute left-1/2 bottom-1.5 -translate-x-1/2 w-1 h-1 rounded-full bg-gold" />
+                  <span className="absolute left-1/2 bottom-1.5 -translate-x-1/2 w-1 h-1 rounded-full bg-tulip-yellow" />
                 )}
               </button>
             </div>
@@ -165,8 +165,8 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
   const shift = (delta: number) => setView(iso(addMonths(base, delta)));
 
   const fieldClass = (f: Field) =>
-    `flex-1 min-w-0 flex flex-col gap-1 text-left ${active === f ? "[&>span:last-child]:border-brand-dark" : ""}`;
-  const valueClass = "border-b border-brand-dark/25 py-2 text-sm transition-colors";
+    `flex-1 min-w-0 flex flex-col gap-1 text-left ${active === f ? "[&>span:last-child]:border-current" : ""}`;
+  const valueClass = "border-b border-current/25 py-2 text-base transition-colors";
 
   return (
     <>
@@ -181,7 +181,7 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
         aria-expanded={active === "in"}
         className={fieldClass("in")}
       >
-        <span className="section-label text-[0.6rem] text-brand-muted">Check in</span>
+        <span className="section-label text-base opacity-60">Check in</span>
         <span className={valueClass}>{start ? fmt(start) : "—"}</span>
       </button>
       <button
@@ -192,11 +192,8 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
         aria-expanded={active === "out"}
         className={fieldClass("out")}
       >
-        <span className="section-label text-[0.6rem] text-brand-muted">Check out</span>
-        <span className={`${valueClass} whitespace-nowrap`}>
-          {end ? fmt(end) : "—"}
-          {nights > 0 && <span className="opacity-50"> · {nights} night{nights > 1 ? "s" : ""}</span>}
-        </span>
+        <span className="section-label text-base opacity-60">Check out</span>
+        <span className={valueClass}>{end ? fmt(end) : "—"}</span>
       </button>
 
       {active && base && (
@@ -204,8 +201,9 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
           data-datepicker
           role="dialog"
           aria-label="Choose your dates"
-          className={`theme-ivory absolute z-30 left-0 right-0 md:left-1/2 md:right-auto md:w-[44rem] md:-translate-x-1/2 rounded-3xl border border-brand-dark/10 p-5 md:p-8 shadow-[0_24px_70px_-24px_rgba(53,16,1,0.5)] ${
-            placement === "above" ? "bottom-full mb-3" : "top-full mt-3"
+          className={`theme-ivory absolute z-30 left-0 right-0 md:left-auto md:w-[44rem] text-golden-blue rounded-3xl border border-golden-blue/10 p-5 md:p-8 shadow-[0_24px_70px_-24px_rgba(29,54,73,0.5)] ${
+            // "above" on desktop opens beside the card instead: stacked above it, the tall calendar runs under the navbar.
+            placement === "above" ? "bottom-full mb-3 md:bottom-0 md:mb-0 md:right-full md:mr-3" : "top-full mt-3 md:right-0"
           }`}
         >
           <button
@@ -213,7 +211,7 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
             onClick={() => shift(-1)}
             disabled={base <= `${today.slice(0, 7)}-01`}
             aria-label="Previous month"
-            className="absolute left-4 top-4 md:left-6 md:top-7 grid place-items-center w-9 h-9 rounded-full border border-brand-dark/25 hover:bg-brand-dark/10 disabled:opacity-25 disabled:hover:bg-transparent"
+            className="absolute left-4 top-4 md:left-6 md:top-7 grid place-items-center w-9 h-9 rounded-full border border-golden-blue/25 hover:bg-golden-blue/10 disabled:opacity-25 disabled:hover:bg-transparent"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -221,7 +219,7 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
             type="button"
             onClick={() => shift(1)}
             aria-label="Next month"
-            className="absolute right-4 top-4 md:right-6 md:top-7 grid place-items-center w-9 h-9 rounded-full border border-brand-dark/25 hover:bg-brand-dark/10"
+            className="absolute right-4 top-4 md:right-6 md:top-7 grid place-items-center w-9 h-9 rounded-full border border-golden-blue/25 hover:bg-golden-blue/10"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -233,7 +231,7 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
             </div>
           </div>
 
-          <p className="mt-5 pt-4 border-t border-brand-dark/10 flex justify-between section-label text-[0.6rem]! opacity-70">
+          <p className="mt-5 pt-4 border-t border-golden-blue/10 flex justify-between section-label text-base! opacity-70">
             <span>{active === "out" ? "Now choose your check-out" : "Choose your check-in"}</span>
             {nights > 0 && (
               <span>

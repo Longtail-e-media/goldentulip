@@ -29,10 +29,10 @@ export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailPro
           is set here so arrows/bullets match the palette instead of Swiper's default blue. */}
       <div
         data-chrome="light"
-        className="relative h-[60vh] md:h-[80vh] w-full bg-brand-dark [--swiper-theme-color:var(--brand-ivory)] [--swiper-navigation-size:1.5rem]"
+        className="relative h-[60vh] md:h-[80vh] w-full bg-golden-blue [--swiper-theme-color:var(--brand-ivory)] [--swiper-navigation-size:1.5rem]"
       >
         {room.images.length > 0 ? (
-          <Swiper modules={[Navigation, Pagination]} navigation pagination={{ clickable: true }} className="h-full w-full text-brand-ivory">
+          <Swiper modules={[Navigation, Pagination]} navigation pagination={{ clickable: true }} className="h-full w-full text-tulip-white">
             {room.images.map((src) => (
               <SwiperSlide key={src} className="relative">
                 <PhotoFrame src={src} alt={room.title} fill sizes="100vw" className="object-cover" priority />
@@ -68,9 +68,9 @@ export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailPro
               {room.amenities.length > 0 && (
                 <>
                   <h2 className="section-label mb-5 opacity-70">Room Amenities</h2>
-                  <ul className="list-unstyled border-t border-brand-dark/15 mb-10">
+                  <ul className="list-unstyled border-t border-golden-blue/15 mb-10">
                     {room.amenities.map((amenity) => (
-                      <li key={amenity} className="section-label text-[0.62rem]! py-3.5 border-b border-brand-dark/15">
+                      <li key={amenity} className="section-label text-base! py-3.5 border-b border-golden-blue/15">
                         {amenity}
                       </li>
                     ))}
@@ -99,7 +99,7 @@ export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailPro
                     <PhotoFrame src={r.images[0]} alt={r.title} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
                   </div>
                   <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mt-6">{r.title}</h3>
-                  {r.price > 0 && <p className="section-label text-[0.6rem]! opacity-60 mt-2">From ${r.price} / night</p>}
+                  {r.price > 0 && <p className="section-label text-base! opacity-60 mt-2">From ${r.price} / night</p>}
                 </Link>
               ))}
             </div>

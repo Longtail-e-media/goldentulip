@@ -8,7 +8,7 @@ export default async function LatestNews() {
   if (posts.length === 0) return null;
 
   return (
-    <section className="theme-ivory py-28 md:py-44 border-t border-brand-dark/10">
+    <section className="theme-ivory py-28 md:py-44 border-t border-golden-blue/10">
       <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
         <div className="text-center mb-16 md:mb-28">
           <p className="section-label mb-6">Latest Stories</p>
@@ -30,13 +30,13 @@ export default async function LatestNews() {
                 />
               </Link>
               <div className="pt-6">
-                <p className="section-label text-[0.6rem]! opacity-60 mb-3">
+                <p className="section-label text-base! opacity-60 mb-3">
                   {new Date(post.date).toLocaleDateString("en-US", { day: "2-digit", month: "short", year: "numeric" })}
                 </p>
                 <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mb-4">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
-                <p className="text-xs opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
+                <p className="text-base opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
                 <Link href={`/blog/${post.slug}`} className="btn-secondary">
                   Read More
                 </Link>

@@ -17,6 +17,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   poweredByHeader: false,
   images: {
     unoptimized: true,
@@ -27,7 +28,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "www.mayurstay.com",
-        pathname: "/hotelsuperiorinn/**",
+        pathname: "/hoteltulip/**",
       },
     ],
   },

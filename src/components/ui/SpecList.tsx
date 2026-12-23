@@ -13,7 +13,7 @@ export default function SpecList({ specs, className = "" }: { specs: Spec[]; cla
     <dl className={`flex flex-wrap gap-x-10 gap-y-5 ${className}`}>
       {shown.map((s) => (
         <div key={s.label}>
-          <dt className="section-label text-[0.6rem]! opacity-60 mb-2">{s.label}</dt>
+          <dt className="section-label text-base! opacity-60 mb-2">{s.label}</dt>
           <dd className="display-caps text-[clamp(1.75rem,2.6vw,2.5rem)]">{s.value}</dd>
         </div>
       ))}

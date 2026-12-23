@@ -21,7 +21,7 @@ export default function Breadcrumb({ title, subtitle, crumbs = [], image }: Brea
   return (
     <header className="theme-ivory relative pt-32 md:pt-40 pb-14 md:pb-20">
       <div className="max-w-[78rem] mx-auto px-6 text-center">
-        <nav aria-label="Breadcrumb" className="mb-6 md:mb-8 flex flex-wrap justify-center gap-x-3 section-label text-[0.6rem]!">
+        <nav aria-label="Breadcrumb" className="mb-6 md:mb-8 flex flex-wrap justify-center gap-x-3 section-label text-base!">
           {trail.map((c, i) => (
             <span key={c.label} className="flex gap-3">
               {i > 0 && (

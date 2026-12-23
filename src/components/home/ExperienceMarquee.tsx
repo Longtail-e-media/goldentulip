@@ -32,7 +32,7 @@ export default async function ExperienceMarquee() {
                 className="object-cover"
               />
             </div>
-            <p className="section-label mt-4 text-center text-[0.6rem]!">
+            <p className="section-label mt-4 text-center text-base!">
               {item.title}
             </p>
           </div>

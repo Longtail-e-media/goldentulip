@@ -16,17 +16,17 @@ interface HeroSectionProps {
   slideshow: SlideItem[];
 }
 
-// Title block sits left, vertically centred in the space above the booking bar.
+// Large light-weight title, top left under the navbar.
 function SlideOverlay({ title, subtitle }: { title?: string; subtitle?: string }) {
   return (
-    <div className="absolute inset-x-0 top-[22%] md:top-[26%] z-10 px-6 md:px-[8vw] pointer-events-none">
+    <div className="absolute inset-x-0 top-[24%] md:top-[26%] z-10 px-9 md:px-[7vw] pointer-events-none">
       {subtitle && (
-        <p className="flex items-center gap-4 section-label text-white/85 mb-5 md:mb-7">
-          <span className="block w-10 h-px bg-gold" />
+        <p className="flex items-center gap-4 section-label text-white/85 mb-5">
+          <span className="block w-10 h-px bg-tulip-yellow-light" />
           {subtitle}
         </p>
       )}
-      <h1 className="hero-title text-white max-w-[11ch] text-[clamp(2.75rem,7.4vw,8rem)]!">
+      <h1 className="text-white font-light tracking-tight leading-[0.95] max-w-[11ch] text-[clamp(2.75rem,7vw,7rem)]">
         {title || "Hotel Superior Inn"}
       </h1>
     </div>
@@ -34,11 +34,11 @@ function SlideOverlay({ title, subtitle }: { title?: string; subtitle?: string }
 }
 
 function FallbackBackground() {
-  return <div className="absolute inset-0 bg-linear-to-br from-brand-dark via-brand-dark-alt to-gold-dim" />;
+  return <div className="absolute inset-0 bg-linear-to-br from-golden-blue via-golden-blue-alt to-tulip-yellow-dim" />;
 }
 
 // Darkens the left (where the title sits) and the bottom (where the booking bar sits).
-const SHADE = "absolute inset-0 bg-linear-to-r from-black/55 via-black/15 to-transparent";
+const SHADE = "absolute inset-0 bg-linear-to-r from-black/60 via-black/20 to-black/10";
 const SHADE_BOTTOM = "absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/60 to-transparent";
 
 /** Full-screen hero: fading photo slideshow, left-aligned title, counter with round prev/next. */
@@ -53,7 +53,7 @@ export default function HeroSection({ slideshow }: HeroSectionProps) {
   const showCarousel = !showVideo && imageSlides.length > 1;
 
   return (
-    <header data-chrome="light" className="relative h-svh min-h-[40rem] overflow-hidden bg-brand-dark">
+    <header data-chrome="light" className="relative h-svh min-h-[40rem] overflow-hidden bg-golden-blue">
       {showVideo && videoSlide ? (
         <>
           <video
@@ -101,27 +101,27 @@ export default function HeroSection({ slideshow }: HeroSectionProps) {
                 )}
                 <div className={SHADE} />
                 <div className={SHADE_BOTTOM} />
-                <SlideOverlay title={slide.title} subtitle={slide.subtitle} />
+
               </SwiperSlide>
             ))}
           </Swiper>
 
           {/* counter + round arrows, bottom right above the booking bar. Desktop only: on phones the
               tall booking card covers that corner, and the slides swipe anyway. */}
-          <div className="absolute z-20 right-[8vw] bottom-40 hidden md:flex items-center gap-5 text-white">
-            <span className="section-label text-[0.65rem]! tabular-nums">
+          <div className="absolute z-20 left-[7vw] bottom-14 hidden md:flex items-center gap-5 text-white">
+            <span className="section-label text-base! tabular-nums">
               {String(active + 1).padStart(2, "0")}
               <span className="opacity-50"> / {String(imageSlides.length).padStart(2, "0")}</span>
             </span>
             <div className="flex gap-2">
               <button
-                className="hero-prev-btn grid place-items-center w-11 h-11 rounded-full border border-white/50 hover:bg-white hover:text-brand-dark transition-colors"
+                className="hero-prev-btn grid place-items-center w-11 h-11 rounded-full border border-white/50 hover:bg-white hover:text-golden-blue transition-colors"
                 aria-label="Previous slide"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <button
-                className="hero-next-btn grid place-items-center w-11 h-11 rounded-full border border-white/50 hover:bg-white hover:text-brand-dark transition-colors"
+                className="hero-next-btn grid place-items-center w-11 h-11 rounded-full border border-white/50 hover:bg-white hover:text-golden-blue transition-colors"
                 aria-label="Next slide"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -151,11 +151,12 @@ export default function HeroSection({ slideshow }: HeroSectionProps) {
         </>
       )}
 
+      {/* Glass frame inset from the edges, like a framed window over the photo */}
+      <div className="pointer-events-none absolute inset-3 md:inset-6 z-10 rounded-[2rem] md:rounded-[2.75rem] border-[3px] border-white/25" />
+
       {/* pb-[5.5rem] on phones: the fixed bottom bar (4rem) sits over the last strip of the hero */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 px-4 pb-[5.5rem] md:pb-8">
-        <div className="max-w-4xl mx-auto">
-          <BookingWidget floating />
-        </div>
+      <div className="absolute bottom-0 inset-x-0 z-20 px-7 pb-[5.5rem] md:px-0 md:pb-14 md:right-[6vw] md:left-auto md:w-[25rem]">
+        <BookingWidget />
       </div>
     </header>
   );

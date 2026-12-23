@@ -53,15 +53,15 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
       <section className="theme-ivory pb-24 md:pb-40">
         <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw] grid lg:grid-cols-2 gap-14 lg:gap-[7vw] items-start">
           <div>
-            <div className="frame-leaf relative aspect-3/4 w-full max-w-md mx-auto bg-brand-sand mb-12">
+            <div className="frame-leaf relative aspect-3/4 w-full max-w-md mx-auto bg-mist-deep mb-12">
               <PhotoFrame src={offer.image} alt={offer.title} fill sizes="(min-width: 1024px) 28rem, 100vw" className="object-cover" priority />
             </div>
 
-            <p className="section-label text-[0.62rem]! opacity-70 mb-4">
+            <p className="section-label text-base! opacity-70 mb-4">
               {formatDate(offer.startDate)} &ndash; {formatDate(offer.endDate)}
             </p>
             {offer.price > 0 && (
-              <p className="display-caps text-[clamp(1.75rem,2.6vw,2.5rem)] mb-6">${offer.price} <span className="section-label text-[0.6rem]! opacity-60">/ night</span></p>
+              <p className="display-caps text-[clamp(1.75rem,2.6vw,2.5rem)] mb-6">${offer.price} <span className="section-label text-base! opacity-60">/ night</span></p>
             )}
             <p className="subtitle opacity-80">{offer.description}</p>
           </div>
@@ -71,22 +71,22 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
             <h2 className="section-title text-[clamp(2rem,3.4vw,3.25rem)]! mb-8">Interested in this offer?</h2>
 
             {submitted ? (
-              <p className="section-label text-[0.68rem]!">
+              <p className="section-label text-base!">
                 Thank you &mdash; your enquiry has been received. We&apos;ll be in touch shortly.
               </p>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                 <div>
                   <input {...register("name")} placeholder="Full Name" className="field" />
-                  {errors.name && <p className="text-xs text-maroon mt-1">{errors.name.message}</p>}
+                  {errors.name && <p className="text-base text-golden-blue-alt mt-1">{errors.name.message}</p>}
                 </div>
                 <div>
                   <input {...register("email")} placeholder="Email Address" className="field" />
-                  {errors.email && <p className="text-xs text-maroon mt-1">{errors.email.message}</p>}
+                  {errors.email && <p className="text-base text-golden-blue-alt mt-1">{errors.email.message}</p>}
                 </div>
                 <div>
                   <input {...register("phone")} placeholder="Phone Number" className="field" />
-                  {errors.phone && <p className="text-xs text-maroon mt-1">{errors.phone.message}</p>}
+                  {errors.phone && <p className="text-base text-golden-blue-alt mt-1">{errors.phone.message}</p>}
                 </div>
                 <textarea {...register("message")} placeholder="Message (optional)" rows={3} className="field resize-none" />
                 <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
@@ -112,7 +112,7 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
                     <PhotoFrame src={o.image} alt={o.title} fill sizes="(min-width: 768px) 28vw, 100vw" className="object-cover" />
                   </div>
                   <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mt-6">{o.title}</h3>
-                  {o.price > 0 && <p className="section-label text-[0.6rem]! opacity-60 mt-2">From ${o.price} / night</p>}
+                  {o.price > 0 && <p className="section-label text-base! opacity-60 mt-2">From ${o.price} / night</p>}
                 </Link>
               ))}
             </div>

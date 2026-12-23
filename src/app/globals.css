@@ -1,4 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
+
+@font-face { font-family: "Dala Floda"; src: url("/fonts/dala.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Metric"; src: url("/fonts/metric-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Metric"; src: url("/fonts/metric-medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 
 /* ============================================================
    DESIGN SYSTEM — Hotel Superior Inn
@@ -7,68 +12,57 @@
 
 :root {
   /* ---- Brand Color Palette ---- */
-  --brand-dark: #351001;
-  --brand-dark-alt: #4a2211;
-  --brand-cream: #f8f2e2;
-  --brand-cream-alt: #ece4ce;
-  --brand-ivory: #fdfbf6;
-  --brand-gold: #967636;
-  --brand-gold-light: #b99a5e;
-  --brand-gold-dim: #7c5f29;
+  --brand-dark: #1d3649;
+  --brand-dark-alt: #2a4a63;
+  --brand-cream: #eef3f6;
+  --brand-cream-alt: #dde6ec;
+  --brand-ivory: #ffffff;
+  --brand-gold: #f6d83e;
+  --brand-gold-light: #f9e57f;
+  --brand-gold-dim: #d9b81c;
   /* Accessible bronze for TEXT on light backgrounds (~7:1 on white). The
      brand gold (#967636) is only ~4.2:1 — fine for large type, borderline
      for body copy. Use this darker shade for readable text on light
      surfaces — e.g. className="text-gold-text". On dark surfaces the brand
      gold is fine as-is. */
-  --brand-gold-text: #6b5225;
-  --brand-charcoal: #351001;
-  --brand-muted: #908b7d;
-  --brand-border: rgba(150, 118, 54, 0.25);
-  --brand-maroon: #682b1d;
-  --brand-peach: #ffcfba;
-  --brand-divider: #e7e2d5;
+  --brand-gold-text: #1d3649;
+  --brand-charcoal: #1d3649;
+  --brand-muted: #8a9aa6;
+  --brand-border: rgba(29, 54, 73, 0.2);
+  --brand-maroon: #2a4a63;
+  --brand-divider: #d9e1e7;
   /* Quiet second canvas (the reference alternates ivory / tinted / dark sections). */
-  --brand-sand: #e8dcc4;
+  --brand-sand: #dfe8ee;
 
   /* ---- Background ---- */
   --background: #ffffff;
-  --foreground: #351001;
+  --foreground: #1d3649;
 }
 
 @theme inline {
+  /* --font-dala: "Dala Floda", "Baskervville", serif; */
+  --font-dala: "Baskervville", serif;
+  --font-metric: "Metric", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Brand palette exposed as Tailwind utilities: text-gold, bg-gold, border-gold,
-     ring-gold, from-gold… plus opacity modifiers (text-gold/40). Change the brand
-     colour ONCE in the --brand-* variables above to re-skin the whole site. */
-  --color-gold: var(--brand-gold);
-  --color-gold-light: var(--brand-gold-light);
-  --color-gold-dim: var(--brand-gold-dim);
-  --color-gold-text: var(--brand-gold-text);
-  --color-maroon: var(--brand-maroon);
-  --color-peach: var(--brand-peach);
-  --color-divider: var(--brand-divider);
-  --color-brand-dark: var(--brand-dark);
-  --color-brand-cream: var(--brand-cream);
-  --color-brand-ivory: var(--brand-ivory);
-  --color-brand-sand: var(--brand-sand);
-  --font-sans: var(--font-archivo);
-  --font-display: var(--font-display-serif);
-  --font-script: var(--font-script);
-  --font-mono: var(--font-geist-mono);
-  --color-sand: var(--brand-sand);
-  
-  --color-golden-blue: #003852;
-  --color-tulip-yellow: #FFDA00;
+  /* Colour utilities: text-golden-blue, bg-tulip-yellow, border-mist/40 … */
+  --font-sans: var(--font-metric);
+  --font-display: var(--font-dala);
+  --color-golden-blue: #1d3649;
+  --color-golden-blue-alt: #2a4a63;
+  --color-tulip-yellow: #f6d83e;
+  --color-tulip-yellow-light: #f9e57f;
+  --color-tulip-yellow-dim: #d9b81c;
+  --color-tulip-white: #ffffff;
+  --color-mist: #eef3f6;
+  --color-mist-deep: #dfe8ee;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  /* Archivo's width axis: 100 = normal, 125 = the "extended" cut the reference site's body copy uses. */
-  font-variation-settings: "wdth" 118;
-  font-size: 0.9375rem;
+  font-family: var(--font-metric);
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -291,7 +285,7 @@ body {
    tight NEGATIVE tracking and line-height under 1; body copy is small; labels are tiny, bold,
    uppercase and very widely tracked. Sizes are fluid (vw) so they hold their proportion. */
 .hero-title {
-  font-family: var(--font-display-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-dala);
   font-size: clamp(3.25rem, 10.5vw, 11rem);
   line-height: 0.9;
   letter-spacing: -0.024em;
@@ -300,7 +294,7 @@ body {
 }
 
 .section-title {
-  font-family: var(--font-display-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-dala);
   font-size: clamp(2.5rem, 7vw, 7rem);
   line-height: 0.92;
   letter-spacing: -0.024em;
@@ -310,7 +304,7 @@ body {
 
 /* Script flourish for ONE highlighted word inside a heading (the reference does the same). */
 .accent-word {
-  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-family: var(--font-dala);
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
@@ -320,7 +314,7 @@ body {
 }
 
 .subtitle {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.55;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -328,7 +322,7 @@ body {
 
 /* Tiny wide uppercase label — the reference's "THE CONCEPT" / "SCROLL" / "BOOK A CALL" role */
 .section-label {
-  font-size: 0.6875rem;
+  font-size: 1rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 600;
@@ -337,7 +331,7 @@ body {
 
 /* Condensed-caps text at body-ish sizes (spec numbers, statements, list items). */
 .display-caps {
-  font-family: var(--font-display-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-dala);
   text-transform: uppercase;
   letter-spacing: -0.016em;
   line-height: 0.95;
@@ -440,7 +434,7 @@ body {
   border: 1px solid currentColor;
   border-radius: 999px;
   background: transparent;
-  font-size: 0.6875rem;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 600;
@@ -471,7 +465,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-dala);
   font-size: 1.25rem;
   line-height: 1;
   letter-spacing: 0;
@@ -497,12 +491,12 @@ body {
   border: 0;
   border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
   padding: 0.85rem 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.3s ease;
 }
 .field::placeholder {
-  font-size: 0.6875rem;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 600;
@@ -604,7 +598,7 @@ body {
 .cms-content h4,
 .cms-content h5,
 .cms-content h6 {
-  font-family: var(--font-display-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-dala);
   text-transform: uppercase;
   font-size: 1.5rem;
   line-height: 1;

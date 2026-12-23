@@ -39,40 +39,51 @@ export default function MobileMenu({ open, onClose, info, nav, social }: MobileM
       <aside
         role="dialog"
         aria-label="Menu"
-        className={`theme-ink absolute right-0 top-0 h-full w-full sm:w-[30rem] overflow-y-auto flex flex-col px-7 md:px-12 py-7 transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        className={`theme-ink absolute right-0 top-0 h-full w-full sm:w-[28rem] overflow-y-auto flex flex-col shadow-2xl border-l border-tulip-yellow/30 transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span className="display-caps text-[1.5rem]">{info.name}</span>
-          <button onClick={onClose} aria-label="Close menu" className="relative w-9 h-9">
-            <span className="absolute left-1/2 top-1/2 block h-px w-6 -translate-x-1/2 rotate-45 bg-current" />
-            <span className="absolute left-1/2 top-1/2 block h-px w-6 -translate-x-1/2 -rotate-45 bg-current" />
+        <div className="flex items-center justify-between px-8 md:px-10 h-[4.5rem] md:h-24 shrink-0 border-b border-white/10">
+          <span className="section-label text-base! tracking-[0.34em]! text-tulip-yellow-light">Menu</span>
+          <button
+            onClick={onClose}
+            aria-label="Close menu"
+            className="relative w-11 h-11 rounded-full border border-white/20 hover:border-tulip-yellow-light hover:rotate-90 transition-all duration-300"
+          >
+            <span className="absolute left-1/2 top-1/2 block h-px w-4 -translate-x-1/2 rotate-45 bg-current" />
+            <span className="absolute left-1/2 top-1/2 block h-px w-4 -translate-x-1/2 -rotate-45 bg-current" />
           </button>
         </div>
 
-        <nav className="flex-1 py-6 md:py-7">
+        <nav className="flex-1 px-8 md:px-10 py-6">
           <ul className="list-unstyled">
-            {nav.map((item) => (
-              <li key={item.href} className="border-b border-white/10 py-2.5 md:py-3.5">
-                <MenuLink
-                  href={item.href}
-                  external={item.external}
-                  onClick={onClose}
-                  className="display-caps text-[clamp(2rem,4vw,2.75rem)] inline-block hover:translate-x-2 transition-transform duration-300"
-                  activeClassName="text-gold!"
-                >
-                  {item.label}
-                </MenuLink>
+            {nav.map((item, i) => (
+              <li
+                key={item.href}
+                style={{ transitionDelay: open ? `${150 + i * 55}ms` : "0ms" }}
+                className={`border-b border-white/10 py-3.5 transition-all duration-500 ${open ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"}`}
+              >
+                <div className="flex items-baseline gap-4 group">
+                  <span className="section-label text-base! tracking-[0.2em]! text-tulip-yellow-light w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                  <MenuLink
+                    href={item.href}
+                    external={item.external}
+                    onClick={onClose}
+                    className="display-caps text-[clamp(1.7rem,3.4vw,2.2rem)] hover:text-tulip-yellow-light hover:translate-x-2 transition-all duration-300"
+                    activeClassName="text-tulip-yellow-light!"
+                  >
+                    {item.label}
+                  </MenuLink>
+                </div>
                 {item.children && (
-                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                  <div className="mt-2.5 pl-10 flex flex-wrap gap-x-5 gap-y-1.5">
                     {item.children.map((c) => (
                       <MenuLink
                         key={c.href}
                         href={c.href}
                         external={c.external}
                         onClick={onClose}
-                        className="section-label text-[0.58rem]! tracking-[0.16em]! opacity-60 hover:opacity-100 transition-opacity"
+                        className="section-label text-base! tracking-[0.16em]! opacity-60 hover:opacity-100 hover:text-tulip-yellow-light transition-all"
                       >
                         {c.label}
                       </MenuLink>
@@ -84,25 +95,20 @@ export default function MobileMenu({ open, onClose, info, nav, social }: MobileM
           </ul>
         </nav>
 
-        <div className="space-y-4 md:space-y-5 section-label text-[0.62rem]! tracking-[0.16em]! leading-relaxed">
-          <p>
-            <span className="block opacity-50 mb-1">Find us</span>
-            {address.line1}, {address.city}
-          </p>
-          <p>
-            {contact.phones.map((p) => (
-              <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="block">
-                {p}
-              </a>
-            ))}
-            <a href={`mailto:${contact.email}`} className="block normal-case! tracking-normal! text-[0.8rem]! mt-1">
-              {contact.email}
-            </a>
-          </p>
-          <SocialLinks links={social} />
-          <Link href="/rooms" onClick={onClose} className="btn-primary-light w-full">
-            Book now
-          </Link>
+        <div className="shrink-0 px-8 md:px-10 py-7 bg-black/20 border-t border-white/10 space-y-5 section-label text-base! tracking-[0.16em]! leading-relaxed">
+          <div className="grid">
+            <p>
+              <span className="block text-tulip-yellow-light mb-1.5">Find us</span>
+              {address.line1}, {address.city}
+            </p>
+
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <SocialLinks links={social} />
+            <Link href="/rooms" onClick={onClose} className="btn-primary-light shrink-0">
+              Book now
+            </Link>
+          </div>
         </div>
       </aside>
     </div>
