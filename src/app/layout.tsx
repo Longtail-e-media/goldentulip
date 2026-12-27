@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { Baskervville } from "next/font/google";
 import "./globals.css";
 import { site, SITE_URL } from "@/config/site";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/schema";
 import { getSiteInfo } from "@/lib/data";
+
+// Self-hosted by Next: a CSS @import of Google Fonts was dropped from the built stylesheet.
+const baskervville = Baskervville({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-baskervville" });
 
 // Font Awesome from a CDN: the CMS `social` endpoint names its icons as Font Awesome classes
 // ("fa-brands fa-facebook-f"). Version pinned; the integrity hash is the one cdnjs publishes for
@@ -56,7 +60,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={baskervville.variable}>
       <head>
         <link
           rel="stylesheet"
@@ -66,7 +70,8 @@ export default async function RootLayout({
           referrerPolicy="no-referrer"
         />
       </head>
-      <body className="antialiased">
+      {/* extensions such as ColorZilla add attributes to body before React loads */}
+      <body className="antialiased" suppressHydrationWarning>
         <JsonLd schema={await buildOrganizationSchema()} />
         {children}
       </body>

@@ -14,6 +14,10 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+// Filled boxes with a yellow underline on focus, as in the hall enquiry form.
+const box =
+  "mt-1 w-full border-b-2 border-transparent bg-mist px-4 py-3 outline-none transition-colors focus:border-tulip-yellow-dim focus:bg-mist-deep aria-invalid:border-red-700";
+
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const {
@@ -37,45 +41,39 @@ export default function ContactForm() {
     );
   }
 
+  const fields = [
+    { name: "name", label: "Full name", type: "text", wide: false },
+    { name: "phone", label: "Phone number", type: "tel", wide: false },
+    { name: "email", label: "Email address", type: "email", wide: true },
+  ] as const;
+
+  const error = (name: keyof FormValues) =>
+    errors[name] && (
+      <span role="alert" className="mt-1 block text-red-700">
+        {errors[name]?.message}
+      </span>
+    );
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div>
-          <input
-            {...register("name")}
-            placeholder="Full Name"
-            className="field"
-          />
-          {errors.name && <p className="text-base text-golden-blue-alt mt-1">{errors.name.message}</p>}
-        </div>
-        <div>
-          <input
-            {...register("phone")}
-            placeholder="Phone Number"
-            className="field"
-          />
-          {errors.phone && <p className="text-base text-golden-blue-alt mt-1">{errors.phone.message}</p>}
-        </div>
-      </div>
-      <div>
-        <input
-          {...register("email")}
-          placeholder="Email Address"
-          className="field"
-        />
-        {errors.email && <p className="text-base text-golden-blue-alt mt-1">{errors.email.message}</p>}
-      </div>
-      <div>
-        <textarea
-          {...register("message")}
-          placeholder="Your Message"
-          rows={5}
-          className="field resize-none"
-        />
-        {errors.message && <p className="text-base text-golden-blue-alt mt-1">{errors.message.message}</p>}
-      </div>
-      <button type="submit" disabled={isSubmitting} className="btn-primary mt-4">
-        {isSubmitting ? "Sending..." : "Send Message"}
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5 sm:grid-cols-2">
+      {fields.map((field) => (
+        <label key={field.name} className={`block ${field.wide ? "sm:col-span-2" : ""}`}>
+          {field.label}
+          <input type={field.type} {...register(field.name)} aria-invalid={!!errors[field.name]} className={box} />
+          {error(field.name)}
+        </label>
+      ))}
+      <label className="block sm:col-span-2">
+        Your message
+        <textarea {...register("message")} rows={5} aria-invalid={!!errors.message} className={`${box} resize-none`} />
+        {error("message")}
+      </label>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="bg-golden-blue py-4 font-semibold text-tulip-white transition-colors hover:bg-tulip-yellow hover:text-golden-blue disabled:opacity-50 sm:col-span-2"
+      >
+        {isSubmitting ? "Sending..." : "Send message"}
       </button>
     </form>
   );

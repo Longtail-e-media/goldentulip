@@ -9,15 +9,15 @@ export default async function RoomsPreview() {
   if (rooms.length === 0) return null;
 
   return (
-    <section className="theme-ivory py-24 md:py-36">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[6vw]">
+    <section className="theme-ivory pt-24 md:pt-36">
+      <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20">
           <div>
             <p className="section-label text-golden-blue-alt mb-6 flex items-center gap-4">
               <span className="h-px w-12 bg-tulip-yellow" />
               Comfortable Stays
             </p>
-            <ScrollReveal as="h2" className="section-title text-[clamp(2.75rem,6vw,6rem)]!">
+            <ScrollReveal as="h2" className="section-title ">
               Rooms &amp; Suites
             </ScrollReveal>
           </div>
@@ -34,7 +34,7 @@ export default async function RoomsPreview() {
             >
               <Link
                 href={`/rooms/${room.slug}`}
-                className="img-zoom block relative aspect-4/5 rounded-3xl shadow-[0_20px_40px_-20px_rgba(29,54,73,0.45)] group-hover:shadow-[0_30px_60px_-20px_rgba(29,54,73,0.6)] transition-shadow duration-500"
+                className="img-zoom block relative aspect-4/5 rounded-2xl shadow-[0_20px_40px_-20px_rgba(29,54,73,0.45)] group-hover:shadow-[0_30px_60px_-20px_rgba(29,54,73,0.6)] transition-shadow duration-500"
               >
                 <PhotoFrame
                   src={room.images[0]}
@@ -45,7 +45,7 @@ export default async function RoomsPreview() {
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-golden-blue/85 via-golden-blue/30 to-transparent" />
                 {room.price > 0 && (
-                  <span className="absolute left-4 bottom-4 rounded-full bg-tulip-yellow text-golden-blue px-4 py-2 section-label text-base! shadow-lg">
+                  <span className="absolute left-4 bottom-4 rounded-full bg-golden-blue text-white px-4 py-2 section-label text-base! shadow-lg">
                     ${room.price} / night
                   </span>
                 )}
@@ -57,7 +57,7 @@ export default async function RoomsPreview() {
                 </span>
               </Link>
               <div className="pt-5 border-b-2 border-transparent group-hover:border-tulip-yellow pb-4 transition-colors duration-500">
-                <h3 className="display-caps text-[clamp(1.5rem,2vw,2rem)]">
+                <h3 className="display-caps  text-sm md:text-[20px]">
                   <Link href={`/rooms/${room.slug}`}>{room.title}</Link>
                 </h3>
                 <p className="section-label text-base! opacity-60 mt-3">

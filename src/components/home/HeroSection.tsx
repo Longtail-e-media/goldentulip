@@ -152,7 +152,7 @@ export default function HeroSection({ slideshow }: HeroSectionProps) {
       )}
 
       {/* Glass frame inset from the edges, like a framed window over the photo */}
-      <div className="pointer-events-none absolute inset-3 md:inset-6 z-10 rounded-[2rem] md:rounded-[2.75rem] border-[3px] border-white/25" />
+      <div className="pointer-events-none absolute inset-3 md:inset-6 z-10 rounded-[2rem] md:rounded-[2.75rem] " />
 
       {/* pb-[5.5rem] on phones: the fixed bottom bar (4rem) sits over the last strip of the hero */}
       <div className="absolute bottom-0 inset-x-0 z-20 px-7 pb-[5.5rem] md:px-0 md:pb-14 md:right-[6vw] md:left-auto md:w-[25rem]">

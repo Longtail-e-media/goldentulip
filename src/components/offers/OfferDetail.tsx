@@ -18,6 +18,9 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+const box =
+  "mt-1 w-full border-b-2 border-transparent bg-tulip-white px-4 py-3 outline-none focus:border-golden-blue aria-invalid:border-red-700";
+
 function formatDate(d: string) {
   return new Date(d).toLocaleDateString("en-US", { day: "2-digit", month: "short", year: "numeric" });
 }
@@ -42,18 +45,22 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
     setSubmitted(true);
   };
 
+  const fields = [
+    { name: "name", label: "Full name", type: "text" },
+    { name: "email", label: "Email address", type: "email" },
+    { name: "phone", label: "Phone number", type: "tel" },
+  ] as const;
+
   return (
     <>
       <Breadcrumb
         title={offer.title}
         subtitle="Special Offer"
-        crumbs={[{ label: "Offers", href: "/offers" }, { label: offer.title }]}
       />
-
       <section className="theme-ivory pb-24 md:pb-40">
-        <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw] grid lg:grid-cols-2 gap-14 lg:gap-[7vw] items-start">
+        <div className="mx-auto px-6 lg:px-[6vw] space-y-16 md:space-y-24 grid lg:grid-cols-2 gap-14 lg:gap-[7vw] items-start">
           <div>
-            <div className="frame-leaf relative aspect-3/4 w-full max-w-md mx-auto bg-mist-deep mb-12">
+            <div className="relative aspect-3/4 w-full mx-auto bg-mist-deep mb-12">
               <PhotoFrame src={offer.image} alt={offer.title} fill sizes="(min-width: 1024px) 28rem, 100vw" className="object-cover" priority />
             </div>
 
@@ -75,22 +82,24 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
                 Thank you &mdash; your enquiry has been received. We&apos;ll be in touch shortly.
               </p>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                <div>
-                  <input {...register("name")} placeholder="Full Name" className="field" />
-                  {errors.name && <p className="text-base text-golden-blue-alt mt-1">{errors.name.message}</p>}
-                </div>
-                <div>
-                  <input {...register("email")} placeholder="Email Address" className="field" />
-                  {errors.email && <p className="text-base text-golden-blue-alt mt-1">{errors.email.message}</p>}
-                </div>
-                <div>
-                  <input {...register("phone")} placeholder="Phone Number" className="field" />
-                  {errors.phone && <p className="text-base text-golden-blue-alt mt-1">{errors.phone.message}</p>}
-                </div>
-                <textarea {...register("message")} placeholder="Message (optional)" rows={3} className="field resize-none" />
-                <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-                  {isSubmitting ? "Sending..." : "Send Enquiry"}
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+                {fields.map((field) => (
+                  <label key={field.name} className="block">
+                    {field.label}
+                    <input type={field.type} {...register(field.name)} aria-invalid={!!errors[field.name]} className={box} />
+                    {errors[field.name] && (
+                      <span role="alert" className="mt-1 block text-red-700">
+                        {errors[field.name]?.message}
+                      </span>
+                    )}
+                  </label>
+                ))}
+                <label className="block">
+                  Message (optional)
+                  <textarea {...register("message")} rows={3} className={`${box} resize-none`} />
+                </label>
+                <button type="submit" disabled={isSubmitting} className="w-full bg-golden-blue py-4 font-semibold text-tulip-white disabled:opacity-50">
+                  {isSubmitting ? "Sending..." : "Send enquiry"}
                 </button>
               </form>
             )}
@@ -108,7 +117,7 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
             <div className="grid md:grid-cols-3 gap-14 md:gap-10">
               {otherOffers.map((o) => (
                 <Link key={o.slug} href={`/offers/${o.slug}`} className="block text-center">
-                  <div className="frame-leaf img-zoom relative aspect-3/4">
+                  <div className="relative aspect-3/4">
                     <PhotoFrame src={o.image} alt={o.title} fill sizes="(min-width: 768px) 28vw, 100vw" className="object-cover" />
                   </div>
                   <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mt-6">{o.title}</h3>
@@ -117,7 +126,7 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
               ))}
             </div>
             <div className="text-center mt-16 md:mt-24">
-              <Link href="/offers" className="btn-primary">
+              <Link href="/offers" className="btn-primary transition-none!">
                 All Offers
               </Link>
             </div>

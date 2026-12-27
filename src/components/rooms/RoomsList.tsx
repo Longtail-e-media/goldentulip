@@ -7,7 +7,7 @@ interface RoomsListProps {
   rooms: Room[];
 }
 
-// One room per row, picture and spec column alternating sides, like the reference's apartments.
+// Each room is a full-width photo with a detail panel at the middle right; on tall desktop screens the next one slides over it.
 export default function RoomsList({ rooms }: RoomsListProps) {
   if (rooms.length === 0) {
     return (
@@ -19,37 +19,38 @@ export default function RoomsList({ rooms }: RoomsListProps) {
 
   return (
     <section className="theme-ivory pb-24 md:pb-40">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw] space-y-24 md:space-y-40">
-        {rooms.map((room, i) => (
-          <article key={room.slug} className="grid md:grid-cols-12 gap-10 md:gap-[5vw] items-center">
+      <div className="mx-auto px-6 lg:px-[6vw] space-y-16 md:space-y-24">
+        {rooms.map((room) => (
+          <article
+            key={room.slug}
+            className="relative bg-tulip-white md:h-[min(80vh,48rem)] md:min-h-[38rem] [@media(min-width:768px)_and_(min-height:44rem)]:sticky [@media(min-width:768px)_and_(min-height:44rem)]:top-24"
+          >
+            {/* the title and button below are the keyboard links; this one is for the mouse */}
             <Link
               href={`/rooms/${room.slug}`}
-              className={`frame-notch img-zoom block relative aspect-video w-full md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="img-zoom relative block aspect-4/3 md:absolute md:inset-0 md:aspect-auto"
             >
-              <PhotoFrame
-                src={room.images[0]}
-                alt={room.title}
-                fill
-                sizes="(min-width: 768px) 55vw, 100vw"
-                className="object-cover"
-              />
+              <PhotoFrame src={room.images[0]} alt={room.title} fill sizes="90vw" className="object-cover" />
             </Link>
 
-            <div className="text-center md:text-left md:col-span-5">
-              <p className="section-label mb-5 opacity-70">{String(i + 1).padStart(2, "0")} / {String(rooms.length).padStart(2, "0")}</p>
-              <h2 className="section-title text-[clamp(2.5rem,6vw,6rem)]!">
+            <div
+              className="relative bg-tulip-white py-8 text-left md:absolute md:right-0 md:top-1/2 md:w-[min(32rem,55%)] md:-translate-y-1/2 md:p-10"
+            >
+              <h2 className="section-title text-2xl lg:text-3xl!">
                 <Link href={`/rooms/${room.slug}`}>{room.title}</Link>
               </h2>
-              <p className="subtitle opacity-70 mt-6 max-w-md mx-auto md:mx-0 line-clamp-3">{room.summary}</p>
+              <p className="subtitle  mt-4 ">{room.summary}</p>
               <SpecList
-                className="mt-8 justify-center md:justify-start"
+                className="mt-6 border-t border-golden-blue/20 pt-6"
                 specs={[
                   { label: "Size", value: room.size },
                   { label: "Guests", value: room.capacity },
                   { label: "Per night", value: room.price ? `$${room.price}` : "" },
                 ]}
               />
-              <Link href={`/rooms/${room.slug}`} className="btn-primary mt-10">
+              <Link href={`/rooms/${room.slug}`} className="btn-primary mt-8">
                 View Room
               </Link>
             </div>

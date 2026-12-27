@@ -1,12 +1,43 @@
-import PhotoFrame from "@/components/ui/PhotoFrame";
+import {
+  Accessibility, ArrowUpDown, BedDouble, BellRing, CircleCheck, CircleParking, ConciergeBell, CreditCard,
+  Banknote, FireExtinguisher, Luggage, Map, Mountain, Newspaper, Plane, Shield, Sofa, Sparkles,
+  Stethoscope, Utensils, Vault, WashingMachine, Wifi, Zap,
+} from "lucide-react";
+import Image from "next/image";
 import { Facility } from "@/types/content";
 
 interface FacilitiesListProps {
   facilities: Facility[];
 }
 
-// CMS "services" carry a small pictogram, so each one gets a compact hairline cell (icon, title,
-// one-line tagline, the one-sentence description) instead of a big picture frame.
+// Picked from the facility's name; a name that matches nothing gets a tick.
+const ICONS: [RegExp, typeof Wifi][] = [
+  [/airport/i, Plane],
+  [/wi-?fi|internet/i, Wifi],
+  [/housekeep|clean/i, Sparkles],
+  [/room service/i, BellRing],
+  [/restaurant|dining|breakfast/i, Utensils],
+  [/laundry/i, WashingMachine],
+  [/concierge|reception/i, ConciergeBell],
+  [/doctor|nurse|medical/i, Stethoscope],
+  [/elevator|lift/i, ArrowUpDown],
+  [/parking/i, CircleParking],
+  [/luggage/i, Luggage],
+  [/fire/i, FireExtinguisher],
+  [/card/i, CreditCard],
+  [/safe|locker/i, Vault],
+  [/newspaper/i, Newspaper],
+  [/power/i, Zap],
+  [/security/i, Shield],
+  [/wheelchair|accessib/i, Accessibility],
+  [/lobby|lounge/i, Sofa],
+  [/money|exchange|currency/i, Banknote],
+  [/hik|trek/i, Mountain],
+  [/travel|tour/i, Map],
+  [/room|bed/i, BedDouble],
+];
+
+// An open list: small icon beside each name, hairlines between rows, plenty of space.
 export default function FacilitiesList({ facilities }: FacilitiesListProps) {
   if (facilities.length === 0) {
     return (
@@ -17,33 +48,25 @@ export default function FacilitiesList({ facilities }: FacilitiesListProps) {
   }
 
   return (
-    <section className="theme-ivory pb-24 md:pb-40">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
-        <ul className="list-unstyled grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-golden-blue/15">
-          {facilities.map((facility, i) => (
-            <li key={facility.slug} className="border-r border-b border-golden-blue/15">
-              <div
-                className="group flex h-full flex-col p-8 md:p-10 transition-colors duration-500 hover:bg-mist-deep"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="relative block w-16 h-16 md:w-[4.5rem] md:h-[4.5rem] rounded-full bg-mist-deep transition-colors duration-500 group-hover:bg-tulip-white">
-                    <PhotoFrame
-                      src={facility.images[0]}
-                      alt=""
-                      fill
-                      sizes="72px"
-                      className="object-contain p-[24%]"
-                    />
-                  </span>
-                  <span className="section-label text-base! opacity-40">{String(i + 1).padStart(2, "0")}</span>
+    <section className="pb-24 md:pb-40">
+      <div className="mx-auto max-w-6xl px-6">
+        <ul className="list-unstyled grid gap-x-16 sm:grid-cols-2 lg:grid-cols-3">
+          {facilities.map((facility) => {
+            const Icon = ICONS.find(([name]) => name.test(facility.title))?.[1] ?? CircleCheck;
+            return (
+              <li key={facility.slug} className="flex min-w-0 items-center gap-6 border-b border-golden-blue/10 py-8 text-golden-blue">
+                {facility.images[0] ? (
+                  <Image src={facility.images[0]} alt="" width={32} height={32} className="h-8 w-8 shrink-0 object-contain" />
+                ) : (
+                  <Icon className="h-8 w-8 shrink-0" strokeWidth={1.25} aria-hidden="true" />
+                )}
+                <div>
+                  <h2 className="font-display text-xl leading-snug">{facility.title}</h2>
+                  {facility.tagline && <p className="mt-1 text-sm opacity-75">{facility.tagline}</p>}
                 </div>
-
-                <h2 className="display-caps text-[clamp(1.7rem,2.3vw,2.2rem)] mt-8">{facility.title}</h2>
-                {facility.tagline && <p className="section-label text-base! opacity-60 mt-3">{facility.tagline}</p>}
-                {facility.summary && <p className="subtitle opacity-70 mt-4">{facility.summary}</p>}
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

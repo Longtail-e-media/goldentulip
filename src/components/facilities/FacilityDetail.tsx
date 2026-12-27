@@ -14,7 +14,6 @@ export default function FacilityDetail({ facility }: FacilityDetailProps) {
       <Breadcrumb
         title={facility.title}
         subtitle={facility.tagline || "Hotel Services"}
-        crumbs={[{ label: "Facilities", href: "/facilities" }, { label: facility.title }]}
       />
       <section className="theme-ivory pb-24 md:pb-40">
         <div className="max-w-3xl mx-auto px-6">

@@ -13,7 +13,7 @@ export default async function BlogPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Blog" subtitle="Stories & Guides" crumbs={[{ label: "Blog" }]} />
+      <Breadcrumb title="Blog" subtitle="Stories & Guides" />
       <BlogList posts={posts} />
     </main>
   );

@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
 
 @font-face { font-family: "Dala Floda"; src: url("/fonts/dala.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -41,7 +40,7 @@
 
 @theme inline {
   /* --font-dala: "Dala Floda", "Baskervville", serif; */
-  --font-dala: "Baskervville", serif;
+  --font-dala: var(--font-baskervville), serif;
   --font-metric: "Metric", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -295,8 +294,8 @@ body {
 
 .section-title {
   font-family: var(--font-dala);
-  font-size: clamp(2.5rem, 7vw, 7rem);
-  line-height: 0.92;
+font-size: clamp(1.875rem, 1.4063rem + 1.875vw,3rem);
+  line-height: 1.3;
   letter-spacing: -0.024em;
   text-transform: uppercase;
   font-weight: 400;
@@ -314,7 +313,7 @@ body {
 }
 
 .subtitle {
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.55;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -651,4 +650,24 @@ body {
 .cms-content .section-title {
   font-size: clamp(2rem, 4vw, 3.25rem);
   margin-bottom: 1.5rem;
+}
+
+/* Gallery filter (GalleryGrid): tiles move, and scale in / out when they appear or leave. */
+/* Only the tiles animate: cross-fading the whole page at the same time made it flicker. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-group(.gallery-item) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-new(.gallery-item):only-child {
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-old(.gallery-item):only-child {
+  animation: scaleIn 0.3s ease reverse both;
 }

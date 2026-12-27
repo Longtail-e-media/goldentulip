@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover Golden Tulip Bhairahawa, a contemporary 4-star hotel in Padsari, near Gautam Buddha International Airport and Lumbini." />
+  <title>Golden Tulip Bhairahawa | Stay, Dine & Discover</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          ink: '#18251f', forest: '#244638', moss: '#667b63',
+          sand: '#e9e2d4', cream: '#f8f6f0', gold: '#b8955b'
+        },
+        fontFamily: {
+          display: ['Georgia', 'serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        },
+        boxShadow: { soft: '0 18px 60px rgba(24,37,31,.10)' }
+      }}
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1,h2,h3,.serif { font-family: 'Playfair Display', Georgia, serif; }
+    .hero-bg { background-image: linear-gradient(90deg,rgba(13,27,21,.78),rgba(13,27,21,.25)),url('https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=2200&q=85'); }
+    .image-cover { background-size:cover;background-position:center; }
+    .nav-link { transition: color .2s ease; }
+    .nav-link:hover { color:#b8955b; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .menu-open { display:flex !important; }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+  <!-- Top strip -->
+  <div class="bg-forest text-white/85 text-xs tracking-wide">
+    <div class="max-w-7xl mx-auto px-5 py-2 flex flex-wrap justify-between gap-2">
+      <span>PADASARI · LUMBINI PROVINCE · NEPAL</span>
+      <div class="flex gap-5"><a href="tel:+97771591100" class="hover:text-white">+977 71 591100</a><a href="mailto:gm@goldentulipbhairahawanepal.com" class="hover:text-white">Email the hotel</a></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="absolute z-30 top-8 left-0 right-0 text-white">
+    <nav class="max-w-7xl mx-auto px-5 py-5 flex items-center justify-between">
+      <a href="#home" class="leading-tight">
+        <span class="block text-[10px] tracking-[.35em] uppercase text-white/70">Golden Tulip</span>
+        <span class="serif text-2xl md:text-3xl">Bhairahawa</span>
+      </a>
+      <button id="menuBtn" class="md:hidden border border-white/50 rounded-full px-4 py-2 text-sm" aria-label="Toggle navigation">Menu</button>
+      <div id="navMenu" class="hidden md:flex flex-col md:flex-row absolute md:static top-full left-5 right-5 md:items-center gap-5 md:gap-7 bg-forest md:bg-transparent p-6 md:p-0 rounded-xl md:rounded-none shadow-xl md:shadow-none text-sm">
+        <a class="nav-link" href="#story">The Hotel</a><a class="nav-link" href="#rooms">Rooms</a><a class="nav-link" href="#dining">Dining</a><a class="nav-link" href="#meetings">Meetings</a><a class="nav-link" href="#experiences">Explore</a><a class="nav-link" href="#facilities">Facilities</a>
+        <a href="tel:+9779801773600" class="bg-gold text-ink px-5 py-3 rounded-full font-semibold hover:bg-white transition">Reserve a Stay</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section id="home" class="hero-bg image-cover min-h-[760px] h-[92vh] max-h-[980px] flex items-end text-white">
+      <div class="max-w-7xl mx-auto w-full px-5 pb-20 md:pb-28">
+        <div class="max-w-3xl reveal">
+          <p class="uppercase tracking-[.32em] text-xs md:text-sm text-white/75 mb-6">A fresh perspective on Nepali hospitality</p>
+          <h1 class="text-5xl sm:text-6xl md:text-8xl leading-[1.05] font-normal mb-7">Expect the<br><em>unexpected.</em></h1>
+          <p class="text-white/85 max-w-xl text-base md:text-lg leading-8 mb-9">Dutch-inspired simplicity meets the vibrant spirit of Nepal. Discover a thoughtful stay in Bhairahawa, close to the gateway of Lumbini.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#rooms" class="bg-gold text-ink px-7 py-4 rounded-full font-semibold hover:bg-white transition">Explore the hotel</a>
+            <a href="#story" class="border border-white/70 px-7 py-4 rounded-full hover:bg-white hover:text-ink transition">Discover our story</a>
+          </div>
+        </div>
+        <div class="mt-16 border-t border-white/30 pt-5 flex flex-wrap gap-x-12 gap-y-4 text-sm text-white/80">
+          <span><strong class="text-white text-lg">4-star</strong><br>Hotel experience</span>
+          <span><strong class="text-white text-lg">52</strong><br>Guest rooms</span>
+          <span><strong class="text-white text-lg">8.5 km</strong><br>From the airport*</span>
+          <span><strong class="text-white text-lg">Lumbini</strong><br>Within reach</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section id="story" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-14 md:gap-24 items-center">
+        <div class="reveal">
+          <p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-5">A place to feel at ease</p>
+          <h2 class="text-4xl md:text-6xl leading-tight font-normal mb-7">A thoughtful stay,<br><em>rooted in place.</em></h2>
+          <p class="text-gray-600 leading-8 mb-5">Located in Thutipipal, Padsari, Golden Tulip Bhairahawa brings together contemporary comfort, considered design and the warmth of local hospitality. Whether travelling for business, leisure or a visit to the sacred sites of Lumbini, find a welcoming base for every journey.</p>
+          <p class="text-gray-600 leading-8 mb-8">Settle into inviting rooms, discover distinctive dining, gather in flexible event spaces or take time to unwind by the pool and wellness facilities.</p>
+          <a href="#facilities" class="inline-flex items-center gap-3 text-forest font-semibold border-b border-gold pb-2">Discover the experience <span>↗</span></a>
+        </div>
+        <div class="relative reveal">
+          <img class="w-full h-[520px] object-cover rounded-sm shadow-soft" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Contemporary hotel pool and architecture">
+          <div class="absolute -bottom-7 -left-4 md:-left-10 bg-white p-6 md:p-8 shadow-soft max-w-[230px]">
+            <span class="serif text-4xl text-gold">01</span><p class="mt-2 text-sm text-gray-600 leading-6">A calm and comfortable gateway to the cultural treasures of Lumbini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="bg-[#eeeae1] py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div><p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">Rest & recharge</p><h2 class="text-4xl md:text-6xl">Rooms & <em>suites</em></h2></div>
+          <p class="max-w-md text-gray-600 leading-7">Find your own space to slow down. From comfortable guest rooms to expansive signature suites, each stay is designed around ease.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-white group reveal">
+            <div class="overflow-hidden"><img class="h-64 w-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Superior twin guest room"></div>
+            <div class="p-7"><div class="flex justify-between text-xs uppercase tracking-widest text-gold mb-3"><span>10 rooms</span><span>250–265 sq ft*</span></div><h3 class="text-2xl mb-3">Superior Twin</h3><p class="text-gray-600 text-sm leading-7">A welcoming room with twin-bed comfort, thoughtful essentials and space to unwind after a day of travel.</p></div>
+          </article>
+          <article class="bg-white group reveal">
+            <div class="overflow-hidden"><img class="h-64 w-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="Superior double guest room"></div>
+            <div class="p-7"><div class="flex justify-between text-xs uppercase tracking-widest text-gold mb-3"><span>26 rooms</span><span>250 sq ft*</span></div><h3 class="text-2xl mb-3">Superior Double</h3><p class="text-gray-600 text-sm leading-7">A restful retreat for two, combining a comfortable double bed with a calm, contemporary atmosphere.</p></div>
+          </article>
+          <article class="bg-white group reveal">
+            <div class="overflow-hidden"><img class="h-64 w-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Pool view guest room"></div>
+            <div class="p-7"><div class="flex justify-between text-xs uppercase tracking-widest text-gold mb-3"><span>12 rooms</span><span>265 sq ft</span></div><h3 class="text-2xl mb-3">Deluxe Pool View</h3><p class="text-gray-600 text-sm leading-7">A bright room with pool-facing views and a balcony for a little fresh air and quiet time.</p></div>
+          </article>
+          <article class="bg-white group reveal">
+            <div class="overflow-hidden"><img class="h-64 w-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Executive suite living room"></div>
+            <div class="p-7"><div class="flex justify-between text-xs uppercase tracking-widest text-gold mb-3"><span>2 suites</span><span>650 sq ft</span></div><h3 class="text-2xl mb-3">Executive Suite</h3><p class="text-gray-600 text-sm leading-7">A generous suite with a separate living area, balconies and a private Jacuzzi, with mountain views described in the workbook.</p></div>
+          </article>
+          <article class="bg-white group reveal">
+            <div class="overflow-hidden"><img class="h-64 w-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Presidential suite interior"></div>
+            <div class="p-7"><div class="flex justify-between text-xs uppercase tracking-widest text-gold mb-3"><span>2 suites</span><span>770 sq ft</span></div><h3 class="text-2xl mb-3">Presidential Suite</h3><p class="text-gray-600 text-sm leading-7">The signature suite, with separate living and sleeping areas, a dressing room and a two-seater Jacuzzi.</p></div>
+          </article>
+          <div class="bg-forest text-white p-8 md:p-10 flex flex-col justify-between reveal">
+            <div><p class="uppercase tracking-[.25em] text-xs text-gold mb-5">Make it yours</p><h3 class="text-3xl md:text-4xl leading-tight mb-5">Your stay<br><em>starts here.</em></h3><p class="text-white/70 leading-7 text-sm">For room availability and reservations, contact our hotel team directly.</p></div>
+            <a href="tel:+9779801773600" class="mt-10 inline-flex justify-center bg-gold text-ink px-6 py-4 rounded-full font-semibold hover:bg-white transition">Call reservations</a>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-5">*The workbook contains some room-category specification inconsistencies. Confirm final room sizes and descriptions with the hotel before publishing.</p>
+      </div>
+    </section>
+
+    <!-- Dining -->
+    <section id="dining" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal"><p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">A taste of the region</p><h2 class="text-4xl md:text-6xl mb-5">Dining & <em>gathering</em></h2><p class="text-gray-600 leading-7">From relaxed meals to signature drinks, discover welcoming spaces for every part of the day.</p></div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <article class="relative min-h-[560px] overflow-hidden group reveal">
+            <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1300&q=85" alt="Elegant restaurant dining">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-0 p-8 md:p-12 text-white max-w-xl"><p class="uppercase tracking-[.25em] text-xs text-gold mb-4">Multi-cuisine restaurant · 66 seats</p><h3 class="text-4xl md:text-5xl mb-4">Tulipe</h3><p class="text-white/80 leading-7 mb-5">A signature dining experience bringing together fresh seasonal ingredients, classic European techniques and the flavours of West Nepal.</p><p class="text-sm text-white/75">Listed hours: 07:00–23:00 · Breakfast & brunch specials</p></div>
+          </article>
+          <article class="relative min-h-[560px] overflow-hidden group reveal">
+            <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1300&q=85" alt="Contemporary lounge bar">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-0 p-8 md:p-12 text-white max-w-xl"><p class="uppercase tracking-[.25em] text-xs text-gold mb-4">Lounge · 88 seats</p><h3 class="text-4xl md:text-5xl mb-4">The Savor</h3><p class="text-white/80 leading-7 mb-5">An elegant lounge for signature cocktails, fresh beers, relaxed conversations and outdoor seating with expansive views.</p><p class="text-sm text-white/75">Listed hours: 12:00–22:00 · Chef’s signature & local fusion menus</p></div>
+          </article>
+        </div>
+        <p class="text-xs text-gray-500 mt-5">Dining hours differ between workbook tabs for Tulipe (06:00–22:00 and 07:00–23:00). Please verify before publishing.</p>
+      </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="bg-forest text-white py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
+          <div class="reveal"><p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">Balance your day</p><h2 class="text-4xl md:text-6xl leading-tight mb-7">Space to<br><em>unwind.</em></h2><p class="text-white/70 leading-8 mb-8">Make time for wellness, movement and relaxed moments. The hotel amenities workbook lists a range of recreation and guest services.</p><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85" alt="Outdoor swimming pool" class="w-full h-72 object-cover"></div>
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-10 reveal">
+            <div><span class="text-gold text-2xl">01</span><h3 class="text-2xl mt-3 mb-3">Pool & leisure</h3><p class="text-white/65 text-sm leading-7">Outdoor swimming pool, heated pool, Jacuzzi, sun deck and lawn.</p></div>
+            <div><span class="text-gold text-2xl">02</span><h3 class="text-2xl mt-3 mb-3">Wellness</h3><p class="text-white/65 text-sm leading-7">Fitness centre, spa and massage centre, sauna and steam room.</p></div>
+            <div><span class="text-gold text-2xl">03</span><h3 class="text-2xl mt-3 mb-3">For families</h3><p class="text-white/65 text-sm leading-7">Kids play area and kids meal options are included in the hotel information.</p></div>
+            <div><span class="text-gold text-2xl">04</span><h3 class="text-2xl mt-3 mb-3">Everyday comfort</h3><p class="text-white/65 text-sm leading-7">24-hour front desk, room service, concierge, laundry, dry cleaning and parking.</p></div>
+            <div><span class="text-gold text-2xl">05</span><h3 class="text-2xl mt-3 mb-3">Stay connected</h3><p class="text-white/65 text-sm leading-7">Complimentary Wi-Fi, LAN connectivity and business support facilities.</p></div>
+            <div><span class="text-gold text-2xl">06</span><h3 class="text-2xl mt-3 mb-3">Accessibility</h3><p class="text-white/65 text-sm leading-7">The workbook notes facilities and assistance for differently-abled guests. Contact the hotel for specific requirements.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meetings -->
+    <section id="meetings" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="grid md:grid-cols-2 gap-12 items-end mb-12 reveal">
+          <div><p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">Gather with purpose</p><h2 class="text-4xl md:text-6xl">Meetings & <em>events</em></h2></div>
+          <p class="text-gray-600 leading-8">Flexible venues and meeting essentials provide a setting for corporate gatherings, presentations, workshops and private occasions.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="border border-sand p-7 reveal"><p class="text-gold text-sm mb-5">01 / MEETING ROOM</p><h3 class="text-2xl mb-3">Ruby</h3><p class="text-sm text-gray-500 mb-5">835 sq ft</p><div class="text-sm text-gray-600 space-y-2"><p>Theatre <strong class="float-right text-ink">75</strong></p><p>Classroom <strong class="float-right text-ink">30</strong></p><p>U-shape <strong class="float-right text-ink">25</strong></p></div></div>
+          <div class="border border-sand p-7 reveal"><p class="text-gold text-sm mb-5">02 / MEETING ROOM</p><h3 class="text-2xl mb-3">Coral</h3><p class="text-sm text-gray-500 mb-5">875 sq ft</p><div class="text-sm text-gray-600 space-y-2"><p>Theatre <strong class="float-right text-ink">80</strong></p><p>Classroom <strong class="float-right text-ink">35</strong></p><p>U-shape <strong class="float-right text-ink">25</strong></p></div></div>
+          <div class="border border-sand p-7 reveal"><p class="text-gold text-sm mb-5">03 / MULTI-FUNCTION</p><h3 class="text-2xl mb-3">Opal</h3><p class="text-sm text-gray-500 mb-5">890 sq ft</p><div class="text-sm text-gray-600 space-y-2"><p>Theatre <strong class="float-right text-ink">40</strong></p><p>Classroom <strong class="float-right text-ink">24</strong></p><p>Reception <strong class="float-right text-ink">36</strong></p></div></div>
+          <div class="border border-sand p-7 reveal"><p class="text-gold text-sm mb-5">04 / PRIVATE SPACE</p><h3 class="text-2xl mb-3">Karaoke Room</h3><p class="text-sm text-gray-500 mb-5">330 sq ft</p><div class="text-sm text-gray-600 space-y-2"><p>Boardroom <strong class="float-right text-ink">13</strong></p><p>Flexible setup</p><p>Private gatherings</p></div></div>
+        </div>
+        <div class="mt-8 bg-[#eeeae1] p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5 reveal"><div><h3 class="text-2xl mb-2">Planning an event?</h3><p class="text-gray-600 text-sm">Ask the team about venue layouts, availability and event arrangements.</p></div><a href="tel:+9779801773602" class="bg-forest text-white px-7 py-4 rounded-full text-center font-semibold hover:bg-gold hover:text-ink transition">Enquire about events</a></div>
+      </div>
+    </section>
+
+    <!-- Explore -->
+    <section id="experiences" class="bg-[#eeeae1] py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5">
+        <div class="max-w-2xl mb-12 reveal"><p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">Beyond the hotel</p><h2 class="text-4xl md:text-6xl mb-5">Discover <em>the region</em></h2><p class="text-gray-600 leading-7">Explore sacred heritage, historic places and scenic escapes around the Bhairahawa region.</p></div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="bg-white reveal"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80" alt="Lumbini Buddhist heritage"><div class="p-6"><p class="text-xs uppercase tracking-widest text-gold mb-2">Approx. 20 km*</p><h3 class="text-2xl mb-2">Lumbini</h3><p class="text-sm text-gray-600 leading-6">The birthplace of Buddha and a significant destination for spiritual and cultural discovery.</p></div></article>
+          <article class="bg-white reveal"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Historic archaeological site"><div class="p-6"><p class="text-xs uppercase tracking-widest text-gold mb-2">Approx. 44 km*</p><h3 class="text-2xl mb-2">Tilaurakot</h3><p class="text-sm text-gray-600 leading-6">Explore the historic archaeological remains associated with ancient Kapilavastu.</p></div></article>
+          <article class="bg-white reveal"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1606293926075-69a00dbkker?auto=format&fit=crop&w=800&q=80" alt="Buddhist stupa"><div class="p-6"><p class="text-xs uppercase tracking-widest text-gold mb-2">Approx. 47 km*</p><h3 class="text-2xl mb-2">Ramgram Stupa</h3><p class="text-sm text-gray-600 leading-6">A revered Buddhist heritage site and a meaningful stop for history and pilgrimage.</p></div></article>
+          <article class="bg-white reveal"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Green hill landscape"><div class="p-6"><p class="text-xs uppercase tracking-widest text-gold mb-2">Approx. 16 km*</p><h3 class="text-2xl mb-2">Butwal Hill Park</h3><p class="text-sm text-gray-600 leading-6">A green urban escape in Butwal, listed among the nearby sightseeing options.</p></div></article>
+        </div>
+        <p class="text-xs text-gray-500 mt-5">*Distances are transcribed from the workbook and should be reconfirmed for route accuracy. Other listed excursions include Lumbini Cable Car–Kamakhya Temple, Siddha Baba Temple, Tansen Hill Station and Nuwakot View Point.</p>
+      </div>
+    </section>
+
+    <!-- Location / contact -->
+    <section id="contact" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-14">
+        <div class="reveal">
+          <p class="uppercase tracking-[.25em] text-xs text-gold font-bold mb-4">Find your way</p><h2 class="text-4xl md:text-6xl mb-7">Your gateway to<br><em>discovery.</em></h2>
+          <p class="text-gray-600 leading-8 mb-8">Golden Tulip Bhairahawa is located in Thutipipal, Padsari, Lumbini Province, near Tuthipipal Hatbazar and the Butwal–Bhairahawa Highway.</p>
+          <div class="space-y-5 border-t border-sand pt-7">
+            <div><p class="text-xs uppercase tracking-widest text-gold mb-1">Address</p><p>GFX6+QVH, Padsari 5, Nepal</p></div>
+            <div><p class="text-xs uppercase tracking-widest text-gold mb-1">Reservations</p><a class="text-lg hover:text-gold" href="tel:+9779801773600">+977 9801773600</a></div>
+            <div><p class="text-xs uppercase tracking-widest text-gold mb-1">Hotel telephone</p><a class="text-lg hover:text-gold" href="tel:+97771591100">+977 71 591100</a></div>
+            <div><p class="text-xs uppercase tracking-widest text-gold mb-1">Email</p><a class="hover:text-gold break-all" href="mailto:gm@goldentulipbhairahawanepal.com">gm@goldentulipbhairahawanepal.com</a></div>
+            <div><p class="text-xs uppercase tracking-widest text-gold mb-1">Airport</p><p>Gautam Buddha International Airport · approx. 8.5 km / 15-minute drive*</p></div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=27.54969285384234,83.46171258258572" target="_blank" rel="noopener" class="inline-flex mt-9 bg-forest text-white px-7 py-4 rounded-full font-semibold hover:bg-gold hover:text-ink transition">Open directions ↗</a>
+        </div>
+        <div class="min-h-[480px] bg-[#e7e3d9] relative overflow-hidden reveal">
+          <iframe title="Map showing Golden Tulip Bhairahawa area" class="absolute inset-0 w-full h-full border-0" loading="lazy" src="https://www.google.com/maps?q=27.54969285384234,83.46171258258572&z=13&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#14231c] text-white">
+    <div class="max-w-7xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10">
+      <div><p class="uppercase tracking-[.35em] text-xs text-gold mb-3">Golden Tulip</p><h2 class="text-4xl md:text-5xl mb-5">Bhairahawa</h2><p class="text-white/60 max-w-md leading-7">A contemporary hotel experience in the heart of Lumbini Province. Stay, dine, gather and discover.</p></div>
+      <div class="md:text-right"><p class="text-white/60 text-sm mb-4">Ready to plan your stay?</p><a href="tel:+9779801773600" class="inline-block bg-gold text-ink px-7 py-4 rounded-full font-semibold hover:bg-white transition">Call reservations</a><div class="mt-8 text-sm text-white/60 space-y-2"><p>Check-in 14:00 · Check-out 12:00</p><p>Thutipipal, Padsari, Lumbini Province, Nepal</p></div></div>
+    </div>
+    <div class="border-t border-white/10"><div class="max-w-7xl mx-auto px-5 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-white/40"><span>© <span id="year"></span> Golden Tulip Bhairahawa. All rights reserved.</span><span>Website concept · Content based on supplied hotel workbook</span></div></div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => navMenu.classList.toggle('menu-open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('menu-open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

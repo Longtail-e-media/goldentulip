@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           ]),
         ]}
       />
-      <Breadcrumb title={article.title} subtitle={article.subtitle} crumbs={[{ label: article.title }]} />
+      <Breadcrumb title={article.title} subtitle={article.subtitle} />
 
       <section className="theme-ivory pb-24 md:pb-40">
         <div className="cms-content subtitle max-w-[88rem]" dangerouslySetInnerHTML={{ __html: article.content }} />

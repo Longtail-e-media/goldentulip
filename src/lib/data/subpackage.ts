@@ -1,6 +1,7 @@
-// CMS endpoint: `subpackage` - the hotel's ROOMS (the CMS calls room types "sub packages").
+// CMS endpoint: `subpackage` - the hotel's ROOMS, DINING and EVENT halls (the CMS calls all of them "sub packages"),
+// told apart by their group's parent_id.
 import { fetchAPI } from "@/lib/api";
-import { Room } from "@/types/content";
+import { Room, Dining, EventHall } from "@/types/content";
 import { Raw, str, num, imageList, excerpt, groupItems } from "./helpers";
 
 function flattenAmenities(raw: unknown): string[] {
@@ -39,15 +40,71 @@ function mapRoom(raw: Raw): Room {
   };
 }
 
+const ROOM_GROUP = "15";
+const DINING_GROUP = "7";
+const EVENT_GROUP = "6";
+
+async function groupOf(parentId: string): Promise<Raw[]> {
+  const groups = (await fetchAPI<Raw[]>("subpackage")) ?? [];
+  return groupItems(groups.filter((group) => str(group.parent_id) === parentId));
+}
+
 export async function getRooms(): Promise<Room[]> {
-  const items = groupItems(await fetchAPI<Raw[]>("subpackage"));
-  // The CMS's single subpackage group currently mixes a "restaurant" entry
-  // in with the actual guest rooms — exclude it here rather than showing
-  // it as a bookable room.
-  return items.filter((item) => str(item.slug) !== "restaurant").map(mapRoom);
+  return (await groupOf(ROOM_GROUP)).map(mapRoom);
 }
 
 export async function findRoomBySlug(slug: string): Promise<Room | undefined> {
   const rooms = await getRooms();
   return rooms.find((room) => room.slug === slug);
+}
+
+function mapDining(raw: Raw): Dining {
+  return {
+    slug: str(raw.slug),
+    title: str(raw.title).replace(/\s+/g, " ").trim(),
+    images: imageList(raw),
+    summary: excerpt(str(raw.description)),
+    description: str(raw.description),
+    amenities: flattenAmenities(raw.amenities),
+    breakfast: str(raw.breakfast),
+    lunch: str(raw.lunch),
+    dinner: str(raw.dinner),
+  };
+}
+
+export async function getDining(): Promise<Dining[]> {
+  return (await groupOf(DINING_GROUP)).map(mapDining);
+}
+
+export async function findDiningBySlug(slug: string): Promise<Dining | undefined> {
+  const dining = await getDining();
+  return dining.find((item) => item.slug === slug);
+}
+
+function mapEvent(raw: Raw): EventHall {
+  return {
+    slug: str(raw.slug),
+    title: str(raw.title).replace(/\s+/g, " ").trim(),
+    images: imageList(raw),
+    summary: excerpt(str(raw.description)),
+    description: str(raw.description),
+    amenities: flattenAmenities(raw.amenities),
+    setups: [
+      { label: "Hall size", value: str(raw.size) },
+      { label: "Theatre", value: str(raw.theater) },
+      { label: "Classroom", value: str(raw.class_room_style) },
+      { label: "U shape", value: str(raw.u_shape) },
+      { label: "Round table", value: str(raw.round_table) },
+      { label: "Cover", value: str(raw.cover) },
+    ].filter((setup) => setup.value),
+  };
+}
+
+export async function getEvents(): Promise<EventHall[]> {
+  return (await groupOf(EVENT_GROUP)).map(mapEvent);
+}
+
+export async function findEventBySlug(slug: string): Promise<EventHall | undefined> {
+  const events = await getEvents();
+  return events.find((event) => event.slug === slug);
 }

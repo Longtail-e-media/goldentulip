@@ -10,7 +10,7 @@ export default async function NearbyAttractionsSection() {
 
   return (
     <section className="theme-sand py-24 md:py-36 overflow-hidden">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[6vw]">
+      <div className="max-w-[88rem] mx-auto px-10">
         <AttractionsSlider
           title={
             <>
@@ -18,7 +18,7 @@ export default async function NearbyAttractionsSection() {
                 <span className="h-2 w-2 rounded-full bg-tulip-yellow" />
                 Explore Around
               </p>
-              <ScrollReveal as="h2" className="section-title leading-[1.15]! text-[clamp(2.75rem,6vw,6rem)]!">
+              <ScrollReveal as="h2" className="section-title ">
                 Nearby Attractions
               </ScrollReveal>
             </>
@@ -28,13 +28,13 @@ export default async function NearbyAttractionsSection() {
             <figure
               key={place.title}
               // every second card is dropped a little so the row has a staggered rhythm
-              className={`relative aspect-4/5 w-[82%] shrink-0 snap-start overflow-hidden rounded-[2rem] sm:w-[46%] lg:w-[31%] ${i % 2 === 1 ? "mt-10 md:mt-14" : ""}`}
+              className={`relative aspect-4/5 w-[82%] shrink-0 snap-start overflow-hidden rounded-[2rem] sm:w-[46%] lg:w-[calc((100%-3.75rem)/4)] ${i % 2 === 1 ? "mt-10 md:mt-14" : ""}`}
             >
               <PhotoFrame
                 src={place.image}
                 alt={place.title}
                 fill
-                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 82vw"
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 46vw, 82vw"
                 className="object-cover"
               />
               <figcaption className="absolute inset-x-3 bottom-3 rounded-3xl bg-tulip-white p-5 text-golden-blue shadow-[0_16px_40px_-16px_rgba(29,54,73,0.4)]">
@@ -55,7 +55,7 @@ export default async function NearbyAttractionsSection() {
                     </a>
                   )}
                 </div>
-                {place.description && <p className="mt-3 leading-relaxed opacity-70">{place.description}</p>}
+                {place.description && <p className="mt-3 line-clamp-2 leading-relaxed opacity-70">{place.description}</p>}
               </figcaption>
             </figure>
           ))}

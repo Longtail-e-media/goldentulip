@@ -23,7 +23,7 @@ export default function AttractionsSlider({ title, children }: { title: ReactNod
       </div>
       <div
         ref={track}
-        className="-mx-6 flex items-start snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:-mx-[6vw] lg:px-[6vw]"
+        className="-mx-6 flex snap-x scroll-px-6 lg:scroll-px-[5vw] snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>

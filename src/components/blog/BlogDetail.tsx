@@ -16,7 +16,6 @@ export default function BlogDetail({ post, recentPosts }: BlogDetailProps) {
       <Breadcrumb
         title={post.title}
         subtitle={[date, post.author].filter(Boolean).join(" · ")}
-        crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
       />
 
       <section className="theme-ivory pb-24 md:pb-40">

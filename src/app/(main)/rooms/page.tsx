@@ -13,7 +13,7 @@ export default async function RoomsPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Rooms & Suites" subtitle="Comfortable Stays" crumbs={[{ label: "Rooms" }]} />
+      <Breadcrumb title="Rooms & Suites" subtitle="Comfortable Stays" />
       <RoomsList rooms={rooms} />
     </main>
   );

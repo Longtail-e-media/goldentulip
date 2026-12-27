@@ -15,13 +15,13 @@ export default async function IntroSection() {
 
   return (
     <section className="theme-ink py-24 md:py-36">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+      <div className="mx-auto px-6 lg:px-[5vw] space-y-16 md:space-y-24  grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
         <div>
           <p className="section-label text-tulip-yellow mb-8 flex items-center gap-4">
             <span className="h-px w-12 bg-tulip-yellow" />
             About Us
           </p>
-          <ScrollReveal as="h2" variant="cream" className="section-title  !leading-15 text-[clamp(2.5rem,5.5vw,3.5rem)]!">
+          <ScrollReveal as="h2" variant="cream" className="section-title ">
             {title}
           </ScrollReveal>
           <div className="mt-10 max-w-lg space-y-4 opacity-80">

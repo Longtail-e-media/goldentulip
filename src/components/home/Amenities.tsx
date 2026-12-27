@@ -13,11 +13,11 @@ export default async function Amenities() {
 
   return (
     <section className="py-24 md:py-36">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[6vw]">
+      <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between mb-14 md:mb-20">
           <div className="max-w-3xl">
             <p className="section-label mb-6">Hotel Services</p>
-            <ScrollReveal as="h2" className="section-title leading-[1.1]! text-[clamp(2.75rem,6vw,6rem)]!">
+            <ScrollReveal as="h2" className="section-title leading-[1.1]! ">
               Everything you need, all in one place
             </ScrollReveal>
           </div>

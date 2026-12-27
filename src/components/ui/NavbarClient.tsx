@@ -8,10 +8,9 @@ import MobileMenu from "./MobileMenu";
 import MenuLink from "./MenuLink";
 import { NavItem, SiteInfo, SocialLink } from "@/types/content";
 
-// Top bar: wordmark left, a few direct links in the middle (desktop), "Book now" + menu on the
-// right. It floats transparent over a hero (ivory text when the section underneath opts in with
-// .theme-ink or data-chrome="light"), turns into a solid ivory bar once the page scrolls, and
-// slides away while reading downward so it never covers content.
+// Top bar: menu button and direct links left, logo centred, "Book now" right. It floats transparent over a
+// hero (ivory text when the section underneath opts in with .theme-ink or data-chrome="light") and turns into
+// a solid ivory bar once the page scrolls.
 // The data (name, menus, social links) is fetched by the server wrapper in Navbar.tsx.
 
 interface NavbarClientProps {
@@ -59,55 +58,56 @@ export default function NavbarClient({ info, quickLinks, nav, social }: NavbarCl
 
   return (
     <>
-      {/* Transparent over the hero (sits inside its glass frame); turns into a dark-glass bar once the page scrolls. */}
-      <header className={`fixed inset-x-0 top-0 z-40 px-4 md:px-8 transition-all duration-500 ${
-          scrolled ? "bg-white shadow-sm pt-1 pb-1" : "pointer-events-none pt-3 md:pt-5"
+      {/* Transparent over the hero; a solid ivory bar with a hairline once the page scrolls. */}
+      <header
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+          scrolled ? "border-b border-golden-blue/10 bg-tulip-white/95 py-2 text-golden-blue backdrop-blur-md" : `pointer-events-none py-4 md:py-6 ${overDark ? "text-tulip-white" : "text-golden-blue"}`
         }`}
       >
-        <div
-          className={`pointer-events-auto mx-auto flex max-w-[88rem] items-center justify-between gap-6 py-2 pl-2 pr-3 md:pr-4 transition-all duration-500 ${
-            scrolled ? "text-golden-blue" : overDark ? "text-tulip-white" : "text-golden-blue"
-          }`}
-        >
-          <Link href="/" aria-label={`${info.name} - home`} className="leading-none shrink-0">
-            {info.logo ? (
-              <span className="flex items-center justify-center px-3 py-1">
-                <Image src={info.logo} alt="" width={605} height={412} priority className="h-11 md:h-14 w-auto" />
+        <div className="pointer-events-auto mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">
+          <div className="flex min-w-0 items-center gap-8">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              className="flex h-11 shrink-0 items-center gap-3"
+            >
+              <span className="grid w-7 gap-[7px]" aria-hidden="true">
+                <span className="block h-px w-7 bg-current" />
+                <span className="block h-px w-7 bg-current" />
               </span>
-            ) : (
-              <span className="block display-caps text-[1.4rem] md:text-[1.7rem] pl-4">{info.shortName}</span>
-            )}
-          </Link>
-
-          <div className="flex items-center gap-3 md:gap-6">
-            <nav aria-label="Primary" className="hidden lg:flex items-center gap-8 mr-2">
+              <span className="hidden sm:block">Menu</span>
+            </button>
+            <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
               {quickLinks.map((l) => (
                 <MenuLink
                   key={l.href}
                   href={l.href}
                   external={l.external}
-                  className={`text-base font-medium opacity-80 hover:opacity-100 transition-all ${scrolled ? "" : "hover:text-tulip-yellow-light"}`}
-                  activeClassName={`opacity-100! ${scrolled ? "text-golden-blue font-semibold" : "text-tulip-yellow-light"}`}
+                  className="border-b border-transparent py-1 whitespace-nowrap hover:border-current"
+                  activeClassName="border-current!"
                 >
                   {l.label}
                 </MenuLink>
               ))}
             </nav>
-            <Link
-              href="/rooms"
-              className="whitespace-nowrap rounded-lg bg-golden-blue px-5 py-2.5 text-base font-semibold text-tulip-white transition-colors hover:bg-golden-blue-alt"
-            >
-              Book now
-            </Link>
-            <button
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              className="grid gap-[6px] w-10 h-10 place-content-center justify-items-end rounded-lg bg-golden-blue text-tulip-white hover:bg-golden-blue-alt transition-colors"
-            >
-              <span className="block h-0.5 w-5 rounded-full bg-current" />
-              <span className="block h-0.5 w-3 rounded-full bg-current" />
-            </button>
           </div>
+
+          <Link href="/" aria-label={`${info.name} - home`} className="leading-none">
+            {info.logo ? (
+              <Image src={info.logo} alt="" width={605} height={412} priority className={`w-auto transition-all duration-300 ${scrolled ? "h-11" : "h-12 md:h-16"}`} />
+            ) : (
+              <span className="display-caps block text-[1.4rem] md:text-[1.7rem]">{info.shortName}</span>
+            )}
+          </Link>
+
+          <Link
+            href="/rooms"
+            className="justify-self-end whitespace-nowrap border border-current px-4 py-2.5 font-semibold hover:border-tulip-yellow hover:bg-tulip-yellow hover:text-golden-blue md:px-7"
+          >
+            Book now
+          </Link>
         </div>
       </header>
 

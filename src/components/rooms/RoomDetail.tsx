@@ -1,15 +1,11 @@
 "use client";
 
-import PhotoFrame from "@/components/ui/PhotoFrame";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import SpecList from "@/components/ui/SpecList";
+import { Check } from "lucide-react";
+import PhotoFrame from "@/components/ui/PhotoFrame";
 import { Room } from "@/types/content";
-
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 interface RoomDetailProps {
   room: Room;
@@ -18,99 +14,123 @@ interface RoomDetailProps {
   whatsapp: string;
 }
 
+// Calm, compact room page: photo viewer beside the booking facts, then story and amenities. Nothing moves on its own.
 export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailProps) {
   const whatsappHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
     `Hi, I'd like to book the ${room.title}.`
   )}`;
+  const [active, setActive] = useState(0);
+  const facts = [
+    { label: "Size", value: room.size },
+    { label: "Guests", value: room.capacity },
+    { label: "Beds", value: room.beds },
+  ].filter((fact) => fact.value);
 
   return (
-    <>
-      {/* Full-bleed gallery; the fixed chrome switches to ivory over it. The swiper theme colour
-          is set here so arrows/bullets match the palette instead of Swiper's default blue. */}
-      <div
-        data-chrome="light"
-        className="relative h-[60vh] md:h-[80vh] w-full bg-golden-blue [--swiper-theme-color:var(--brand-ivory)] [--swiper-navigation-size:1.5rem]"
-      >
-        {room.images.length > 0 ? (
-          <Swiper modules={[Navigation, Pagination]} navigation pagination={{ clickable: true }} className="h-full w-full text-tulip-white">
-            {room.images.map((src) => (
-              <SwiperSlide key={src} className="relative">
-                <PhotoFrame src={src} alt={room.title} fill sizes="100vw" className="object-cover" priority />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        ) : (
-          <PhotoFrame alt={room.title} fill sizes="100vw" className="object-cover" priority />
-        )}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/45 to-transparent z-10" />
-      </div>
-
-      <section className="theme-ivory pt-20 md:pt-32 pb-24 md:pb-40">
-        <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
-          <div className="text-center mb-16 md:mb-24">
-            <p className="section-label mb-6 opacity-70">Rooms &amp; Suites</p>
-            <h1 className="section-title text-[clamp(3rem,9.5vw,9rem)]!">{room.title}</h1>
-            <SpecList
-              className="mt-10 justify-center"
-              specs={[
-                { label: "Size", value: room.size },
-                { label: "Guests", value: room.capacity },
-                { label: "Beds", value: room.beds },
-                { label: "Per night", value: room.price ? `$${room.price}` : "" },
-              ]}
-            />
+    <section className="theme-ivory pt-28 pb-20 md:pt-36 md:pb-28">
+      <div className="mx-auto px-6 lg:px-[5vw]">
+        <div className="grid gap-10 lg:grid-cols-[4fr_2fr] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+          <div className="min-w-0">
+            <div className="relative aspect-4/3">
+              <PhotoFrame src={room.images[active]} alt={room.title} fill sizes="(min-width: 1024px) 40rem, 100vw" className="object-cover" priority />
+            </div>
+            {room.images.length > 1 && (
+              <div className="mt-3 flex flex-wrap gap-3">
+                {room.images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={`Show photo ${i + 1}`}
+                    aria-current={i === active}
+                    onClick={() => setActive(i)}
+                    className={`relative h-16 w-20 border-2 ${i === active ? "border-golden-blue" : "border-transparent opacity-60"}`}
+                  >
+                    <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-14 md:gap-[6vw]">
-            <div className="md:col-span-2 cms-content subtitle opacity-80" dangerouslySetInnerHTML={{ __html: room.description }} />
-
-            <aside className="md:sticky md:top-28 h-fit">
-              {room.amenities.length > 0 && (
-                <>
-                  <h2 className="section-label mb-5 opacity-70">Room Amenities</h2>
-                  <ul className="list-unstyled border-t border-golden-blue/15 mb-10">
-                    {room.amenities.map((amenity) => (
-                      <li key={amenity} className="section-label text-base! py-3.5 border-b border-golden-blue/15">
-                        {amenity}
-                      </li>
-                    ))}
-                  </ul>
-                </>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="lg:sticky lg:top-28">
+              <h1 className="section-title ">{room.title}</h1>
+              {room.price > 0 && (
+                // a hotel key tag: pointed end, punched hole, price in large figures
+                <p className="relative mt-6 inline-flex items-center gap-4 bg-tulip-yellow py-4 pr-7 pl-14 text-golden-blue [clip-path:polygon(2rem_0,100%_0,100%_100%,2rem_100%,0_50%)]">
+                  <span aria-hidden="true" className="absolute left-6 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-tulip-white" />
+                  <span className="font-display text-lg italic leading-tight">
+                    Starting
+                    <br />
+                    from
+                  </span>
+                  <span className="display-caps text-5xl tabular-nums">${room.price}</span>
+                  <span className="border-l-2 border-dashed border-golden-blue/40 pl-4 leading-tight">
+                    per
+                    <br />
+                    night
+                  </span>
+                </p>
               )}
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <dl className="mt-8 border-t border-golden-blue/15">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex justify-between gap-6 border-b border-golden-blue/15 py-4">
+                    <dt className="opacity-70">{fact.label}</dt>
+                    <dd className="font-semibold">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-golden-blue py-4 text-center font-semibold text-tulip-white">
                 Book via WhatsApp
               </a>
-            </aside>
+            </div>
+          </div>
+
+          {/* after the booking facts on phones, under the photos on desktop */}
+          <div className="min-w-0 lg:col-start-1">
+          <div className="border-t border-golden-blue/15 pt-12">
+            <h2 className="display-caps mb-6 text-3xl">About this room</h2>
+            <div className="cms-content subtitle max-w-3xl" dangerouslySetInnerHTML={{ __html: room.description }} />
+          </div>
+
+          {room.amenities.length > 0 && (
+            <div className="mt-12">
+              <h2 className="display-caps mb-6 text-3xl">Amenities</h2>
+              <ul className="list-unstyled grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {room.amenities.map((amenity) => (
+                  <li key={amenity} className="flex items-center gap-3">
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {amenity}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           </div>
         </div>
-      </section>
 
-      {otherRooms.length > 0 && (
-        <section className="theme-sand py-24 md:py-40">
-          <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
-            <div className="text-center mb-14 md:mb-24">
-              <p className="section-label mb-6 opacity-70">Continue</p>
-              <h2 className="section-title text-[clamp(2.75rem,8vw,8rem)]!">Other Rooms</h2>
+        {otherRooms.length > 0 && (
+          <div className="mt-20 border-t border-golden-blue/15 pt-12">
+            <div className="mb-8 flex items-end justify-between gap-6">
+              <h2 className="display-caps text-3xl">Other rooms</h2>
+              <Link href="/rooms" className="underline underline-offset-4">
+                All rooms
+              </Link>
             </div>
-            <div className="grid md:grid-cols-3 gap-14 md:gap-10">
+            <div className="grid gap-6 sm:grid-cols-3">
               {otherRooms.map((r) => (
-                <Link key={r.slug} href={`/rooms/${r.slug}`} className="block text-center">
-                  <div className="frame-window img-zoom relative aspect-video">
-                    <PhotoFrame src={r.images[0]} alt={r.title} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
+                <Link key={r.slug} href={`/rooms/${r.slug}`} className="block">
+                  <div className="relative aspect-4/3">
+                    <PhotoFrame src={r.images[0]} alt={r.title} fill sizes="(min-width: 640px) 22rem, 100vw" className="object-cover" />
                   </div>
-                  <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mt-6">{r.title}</h3>
-                  {r.price > 0 && <p className="section-label text-base! opacity-60 mt-2">From ${r.price} / night</p>}
+                  <h3 className="display-caps mt-4 text-xl">{r.title}</h3>
+                  {r.price > 0 && <p className="mt-1 opacity-70">From ${r.price} / night</p>}
                 </Link>
               ))}
             </div>
-            <div className="text-center mt-16 md:mt-24">
-              <Link href="/rooms" className="btn-primary">
-                All Rooms
-              </Link>
-            </div>
           </div>
-        </section>
-      )}
-    </>
+        )}
+      </div>
+    </section>
   );
 }

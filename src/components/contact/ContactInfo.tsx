@@ -1,37 +1,50 @@
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getSiteInfo } from "@/lib/data";
 
-// Hairline three-column block of tiny labels over small caps values - no icons, no boxes.
+// Navy panel beside the form: address, phones and email as large rows, WhatsApp at the foot.
 export default async function ContactInfo() {
   const { contact, address } = await getSiteInfo();
-  const items = [
-    { label: "Address", value: `${address.line1}, ${address.city}, ${address.country}` },
-    { label: "Phone", values: contact.phones.map((p) => ({ text: p, href: `tel:${p.replace(/[^\d+]/g, "")}`, plain: false })) },
-    { label: "Email", values: [{ text: contact.email, href: `mailto:${contact.email}`, plain: true }] },
+  const rows = [
+    { label: "Visit us", Icon: MapPin, links: [{ text: `${address.line1}, ${address.city}, ${address.country}` }] },
+    { label: "Call us", Icon: Phone, links: contact.phones.map((p) => ({ text: p, href: `tel:${p.replace(/[^\d+]/g, "")}` })) },
+    { label: "Email us", Icon: Mail, links: [{ text: contact.email, href: `mailto:${contact.email}` }] },
   ];
 
   return (
-    <div className="grid sm:grid-cols-3 border-t border-golden-blue/15 mb-20 md:mb-32">
-      {items.map(({ label, value, values }) => (
-        <div
-          key={label}
-          className="px-4 py-10 text-center border-b border-golden-blue/15 sm:border-b-0 sm:border-r sm:last:border-r-0"
-        >
-          <p className="section-label text-base! opacity-60 mb-3">{label}</p>
-          {values ? (
-            values.map((v) => (
-              <a
-                key={v.text}
-                href={v.href}
-                className={`block section-label hover:opacity-60 transition-opacity ${v.plain ? "normal-case! tracking-normal! text-base!" : "text-base! leading-loose"}`}
-              >
-                {v.text}
-              </a>
-            ))
-          ) : (
-            <p className="section-label text-base! leading-relaxed">{value}</p>
-          )}
-        </div>
-      ))}
+    <div className="flex min-w-0 flex-col bg-golden-blue p-8 text-tulip-white md:p-12">
+      <h2 className="section-title mb-10 text-[clamp(2rem,3.5vw,3.25rem)]!">Get in touch</h2>
+
+      <ul className="list-unstyled">
+        {rows.map(({ label, Icon, links }) => (
+          <li key={label} className="flex gap-5 border-t border-tulip-white/20 py-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center bg-tulip-yellow text-golden-blue">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 break-words">
+              <p className="font-display mb-1 text-xl  text-tulip-yellow">{label}</p>
+              {links.map((link) =>
+                "href" in link ? (
+                  <a key={link.text} href={link.href} className="block hover:underline">
+                    {link.text}
+                  </a>
+                ) : (
+                  <p key={link.text}>{link.text}</p>
+                )
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={`https://wa.me/${contact.whatsapp}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-primary-light mt-auto w-full"
+      >
+        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        Chat on WhatsApp
+      </a>
     </div>
   );
 }

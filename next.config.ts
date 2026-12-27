@@ -19,6 +19,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Lets other devices on the LAN load dev scripts; without it the page renders but nothing is clickable.
+  allowedDevOrigins: ["192.168.18.53"],
   images: {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],

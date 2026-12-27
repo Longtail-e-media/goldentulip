@@ -6,47 +6,69 @@ interface FacilitiesTabsProps {
   highlights: LocationHighlight[];
 }
 
-// Static facilities band: a headline, then a bento grid of image cards with the text laid over the photo.
+// Dining, bar and hall as upright panels: picking one opens it wide. Radio inputs do the state, so no client JS.
 export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsProps) {
   return (
-    <section className="theme-sand py-24 md:py-36">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[6vw]">
-        <div className="mb-14 md:mb-20 max-w-4xl">
-          <p className="section-label text-golden-blue-alt mb-6 flex items-center gap-4">
-            <span className="h-px w-12 bg-tulip-yellow" />
-            {content.tagline}
-          </p>
-          <h2 className="section-title text-golden-blue text-[clamp(2.75rem,7vw,7rem)]!">{content.headline}</h2>
+    <section className="pt-24 md:pt-36">
+      <div className="mx-auto px-6 lg:px-[5vw]">
+        <div className="mb-12 md:mb-16 max-w-4xl mx-auto text-center">
+          <h2 className="section-title text-golden-blue  mb-5">{content.headline}</h2>
+          <p className="font-display italic text-2xl text-golden-blue-alt">{content.tagline}</p>
         </div>
 
-        <div className="grid md:grid-cols-6 gap-4 md:gap-6">
+        <fieldset className="flex flex-col md:flex-row gap-3 md:h-[40rem]">
+          <legend className="sr-only">{content.headline}</legend>
           {highlights.map((item, i) => (
-            <article
+            <label
               key={item.slug}
-              // first card spans the full row, the rest split into halves / thirds
-              className={`group relative overflow-hidden rounded-3xl min-h-[22rem] md:min-h-[26rem] text-tulip-white ${
-                i === 0 ? "md:col-span-6 md:min-h-[32rem]" : "md:col-span-3"
-              }`}
+              className="group relative block min-w-0 overflow-hidden rounded-2xl cursor-pointer text-tulip-white h-24 has-checked:h-[30rem] md:h-auto md:has-checked:h-auto md:flex-1 md:has-checked:flex-[4] transition-all duration-700 ease-out motion-reduce:transition-none has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-golden-blue"
             >
+              <input
+                type="radio"
+                name="venue"
+                defaultChecked={i === 0}
+                className="sr-only"
+                aria-label={item.title}
+                aria-describedby={`venue-${item.slug}`}
+              />
               <PhotoFrame
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes={i === 0 ? "90vw" : "(min-width: 768px) 45vw, 90vw"}
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(min-width: 768px) 60vw, 90vw"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-golden-blue/90 via-golden-blue/30 to-transparent" />
-              <span className="absolute left-5 top-5 grid place-items-center h-10 w-10 rounded-full bg-tulip-yellow text-golden-blue section-label">
-                {String(i + 1).padStart(2, "0")}
+              <div className="absolute inset-0 bg-golden-blue/55 group-has-checked:bg-transparent group-has-checked:bg-linear-to-t group-has-checked:from-golden-blue group-has-checked:via-golden-blue/40" />
+
+              {/* closed door: just the name, upright on phones, running up the door on desktop */}
+              <span
+                aria-hidden="true"
+                className="display-caps absolute inset-0 flex items-center justify-center md:items-end md:pb-10 text-3xl group-has-checked:hidden"
+              >
+                <span className="md:[writing-mode:vertical-rl] md:rotate-180">{item.title}</span>
               </span>
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-                <p className="section-label text-tulip-yellow mb-3">{item.subtitle}</p>
+
+              <div
+                id={`venue-${item.slug}`}
+                className="absolute inset-x-0 bottom-0 p-6 md:p-10 text-center invisible opacity-0 group-has-checked:visible group-has-checked:opacity-100 transition-opacity duration-500 delay-300 motion-reduce:transition-none"
+              >
                 <h3 className="section-title text-[clamp(2rem,4vw,3.75rem)]! mb-3">{item.title}</h3>
-                <p className="subtitle opacity-85 max-w-lg">{item.description}</p>
+                <p className="font-display italic text-xl text-tulip-yellow mb-3">{item.subtitle}</p>
+                <p className="subtitle max-w-md mx-auto">{item.description}</p>
+                {item.linksrc && (
+                  // an outside address opens in a new tab
+                  <a
+                    href={item.linksrc}
+                    {...(/^https?:/i.test(item.linksrc) && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="btn-primary-light mt-6"
+                  >
+                    Visit {item.title}
+                  </a>
+                )}
               </div>
-            </article>
+            </label>
           ))}
-        </div>
+        </fieldset>
       </div>
     </section>
   );

@@ -57,6 +57,7 @@ export async function getHighlights(): Promise<LocationHighlight[]> {
       checklist: [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => stripHtml(m[1])).filter(Boolean),
       ctaLabel: "View details",
       ctaHref: `/facilities/${slug}`,
+      linksrc: str(raw.linksrc),
       image: imageList(raw)[0] ?? "",
     };
   });

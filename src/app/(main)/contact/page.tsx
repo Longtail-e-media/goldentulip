@@ -12,20 +12,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ContactPage() {
   return (
     <main id="main-content">
-      <Breadcrumb title="Contact Us" subtitle="Get In Touch" crumbs={[{ label: "Contact" }]} />
-      <section className="theme-ivory pb-24 md:pb-40">
-        <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
+      <Breadcrumb title="Contact Us" subtitle="Get In Touch" />
+      <section className="theme-ivory pb-20 md:pb-28">
+        <div className="mx-auto grid max-w-[88rem] px-6 lg:grid-cols-[2fr_3fr] lg:px-[6vw]">
           <ContactInfo />
-          <div className="grid md:grid-cols-2 gap-14 md:gap-[6vw]">
-            <MapEmbed />
-            <div>
-              <p className="section-label mb-5 opacity-70">Send a Message</p>
-              <h2 className="section-title text-[clamp(2.25rem,4.4vw,4.25rem)]! mb-10">We&apos;d Love to Hear From You</h2>
-              <ContactForm />
-            </div>
+          <div className="min-w-0 border border-golden-blue/15 p-8 md:p-12">
+            <h4 className="section-title mb-8 text-xl!">Send a message</h4>
+            <ContactForm />
           </div>
         </div>
       </section>
+      <MapEmbed />
     </main>
   );
 }

@@ -13,7 +13,7 @@ export default async function GalleryPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Gallery" subtitle="A Closer Look" crumbs={[{ label: "Gallery" }]} />
+      <Breadcrumb title="Gallery" subtitle="A Closer Look" />
       <GalleryGrid images={images} />
     </main>
   );

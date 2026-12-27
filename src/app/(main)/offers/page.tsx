@@ -13,7 +13,7 @@ export default async function OffersPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Special Offers" subtitle="Save On Your Stay" crumbs={[{ label: "Offers" }]} />
+      <Breadcrumb title="Special Offers" subtitle="Save On Your Stay" />
       <OffersList offers={offers} />
     </main>
   );

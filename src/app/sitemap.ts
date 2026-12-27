@@ -1,11 +1,13 @@
 import { MetadataRoute } from "next";
-import { getRooms, getFacilities, getOffers, getBlogs, getArticlePages } from "@/lib/data";
+import { getRooms, getDining, getEvents, getFacilities, getOffers, getBlogs, getArticlePages } from "@/lib/data";
 import { SITE_URL } from "@/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1.0 },
     { url: `${SITE_URL}/rooms`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/dining`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/events`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/offers`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/facilities`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
@@ -13,8 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/gallery`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   ];
 
-  const [rooms, facilities, offers, posts, articles] = await Promise.all([
+  const [rooms, dining, events, facilities, offers, posts, articles] = await Promise.all([
     getRooms(),
+    getDining(),
+    getEvents(),
     getFacilities(),
     getOffers(),
     getBlogs(),
@@ -33,6 +37,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.8,
+  }));
+
+  const diningEntries: MetadataRoute.Sitemap = dining.map((item) => ({
+    url: `${SITE_URL}/dining/${item.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const eventEntries: MetadataRoute.Sitemap = events.map((event) => ({
+    url: `${SITE_URL}/events/${event.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
 
   const facilityEntries: MetadataRoute.Sitemap = facilities.map((facility) => ({
@@ -56,5 +74,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...articleEntries, ...roomEntries, ...facilityEntries, ...offerEntries, ...blogEntries];
+  return [...staticPages, ...articleEntries, ...roomEntries, ...diningEntries, ...eventEntries, ...facilityEntries, ...offerEntries, ...blogEntries];
 }

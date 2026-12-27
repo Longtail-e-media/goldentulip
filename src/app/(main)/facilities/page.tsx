@@ -13,7 +13,7 @@ export default async function FacilitiesPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Facilities" subtitle="Hotel Services" crumbs={[{ label: "Facilities" }]} />
+      <Breadcrumb title="Facilities" subtitle="Hotel Services" />
       <FacilitiesList facilities={facilities} />
     </main>
   );

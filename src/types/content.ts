@@ -76,6 +76,32 @@ export interface Room {
   amenities: string[];
 }
 
+export interface Dining {
+  slug: string;
+  title: string;
+  images: string[];
+  summary: string;
+  /** Rich-text HTML from the CMS — see Room.description. */
+  description: string;
+  amenities: string[];
+  /** Meal times as typed in the CMS; empty when not set. */
+  breakfast: string;
+  lunch: string;
+  dinner: string;
+}
+
+export interface EventHall {
+  slug: string;
+  title: string;
+  images: string[];
+  summary: string;
+  /** Rich-text HTML from the CMS — see Room.description. */
+  description: string;
+  amenities: string[];
+  /** Hall size and seating per setup, as typed in the CMS; only the filled ones. */
+  setups: { label: string; value: string }[];
+}
+
 export interface Facility {
   slug: string;
   title: string;
@@ -158,6 +184,7 @@ export interface LocationHighlight {
   subtitle: string;
   title: string;
   description: string;
+  linksrc:string;
   checklist: string[];
   ctaLabel: string;
   ctaHref: string;
