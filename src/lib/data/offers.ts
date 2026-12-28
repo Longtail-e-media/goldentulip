@@ -10,6 +10,7 @@ function mapOffer(raw: Raw): Offer {
     title: str(raw.title),
     image: imageUrl(raw.image) || imageList(raw)[0] || "",
     price: num(raw.price ?? raw.fixed_rate),
+    rate: num(raw.rate),
     summary: excerpt(description),
     description,
     startDate: str(raw.start_date ?? raw.startDate),

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import MenuLink from "./MenuLink";
 import SocialLinks from "./SocialLinks";
@@ -17,6 +18,8 @@ interface MobileMenuProps {
 // Full-screen menu on every screen size: page links in large type, contact details and booking in a side column.
 export default function MobileMenu({ open, onClose, info, nav, social }: MobileMenuProps) {
   const { contact, address } = info;
+  // which item's sub-links are showing; one at a time
+  const [expanded, setExpanded] = useState<string | null>(null);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -52,23 +55,46 @@ export default function MobileMenu({ open, onClose, info, nav, social }: MobileM
           <nav className="my-auto py-10">
             <ul className="list-unstyled grid gap-x-12 md:grid-cols-2">
               {nav.map((item) => (
-                <li key={item.href} className="border-b border-white/10 py-5">
-                  <MenuLink
-                    href={item.href}
-                    external={item.external}
-                    onClick={onClose}
-                    className="display-caps text-[clamp(2rem,4vw,3.25rem)] hover:text-tulip-yellow"
-                    activeClassName="text-tulip-yellow!"
-                  >
-                    {item.label}
-                  </MenuLink>
+                <li key={item.href} className="self-start border-b border-white/10 py-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <MenuLink
+                      href={item.href}
+                      external={item.external}
+                      onClick={onClose}
+                      className="display-caps text-[clamp(1.25rem,2vw,1.75rem)] hover:text-tulip-yellow"
+                      activeClassName="text-tulip-yellow!"
+                    >
+                      {item.label}
+                    </MenuLink>
+                    {item.children && (
+                      <button
+                        type="button"
+                        aria-label={`${item.label} pages`}
+                        aria-expanded={expanded === item.href}
+                        onClick={() => setExpanded(expanded === item.href ? null : item.href)}
+                        className="grid h-9 w-9 shrink-0 place-items-center hover:text-tulip-yellow"
+                      >
+                        <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${expanded === item.href ? "rotate-180" : ""}`} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
                   {item.children && (
-                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                      {item.children.map((c) => (
-                        <MenuLink key={c.href} href={c.href} external={c.external} onClick={onClose} className="opacity-70 hover:opacity-100 hover:text-tulip-yellow">
-                          {c.label}
-                        </MenuLink>
-                      ))}
+                    // 0fr -> 1fr animates to the list's natural height; closed links are not focusable
+                    <div
+                      inert={expanded !== item.href}
+                      className={`grid transition-all duration-300 ease-out motion-reduce:transition-none ${
+                        expanded === item.href ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="flex flex-col items-start gap-2 pt-3">
+                          {item.children.map((c) => (
+                            <MenuLink key={c.href} href={c.href} external={c.external} onClick={onClose} className="text-lg opacity-80 hover:text-tulip-yellow hover:opacity-100">
+                              {c.label}
+                            </MenuLink>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   )}
                 </li>
@@ -78,7 +104,7 @@ export default function MobileMenu({ open, onClose, info, nav, social }: MobileM
         </div>
 
         <aside className="flex flex-col justify-end gap-8 bg-golden-blue-alt px-6 py-10 md:px-12">
-          <p className="section-title text-[clamp(2rem,3vw,3rem)]!">{info.name}</p>
+          <p className="section-title text-[clamp(1.5rem,2vw,2rem)]!">{info.name}</p>
           <address className="space-y-3 not-italic">
             <p>
               {address.line1}, {address.city}

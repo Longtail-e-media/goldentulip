@@ -1,5 +1,6 @@
 import NavbarClient from "./NavbarClient";
 import MobileBar from "./MobileBar";
+import FloatingActions from "./FloatingActions";
 import { getMenus, getSiteInfo, getSocial } from "@/lib/data";
 
 // Server wrapper: fetches the CMS name, menus and social links once, then hands them to the
@@ -10,6 +11,7 @@ export default async function Navbar() {
     <>
       <NavbarClient info={info} quickLinks={menus.header} nav={menus.drawer} social={social} />
       <MobileBar items={menus.mobile} />
+      <FloatingActions whatsapp={info.contact.whatsapp} aboveBar={menus.mobile.length > 0} />
     </>
   );
 }

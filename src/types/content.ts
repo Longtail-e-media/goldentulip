@@ -117,6 +117,8 @@ export interface Offer {
   title: string;
   image: string;
   price: number;
+  /** Per person, for the booking form; 0 when the CMS has none. */
+  rate: number;
   summary: string;
   description: string;
   startDate: string;

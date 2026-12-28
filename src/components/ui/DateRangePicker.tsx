@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Dates are plain local "YYYY-MM-DD" strings (they sort correctly as text). toISOString() would
 // be UTC, which is yesterday for Nepal between 00:00 and 05:45.
@@ -242,5 +242,71 @@ export default function DateRangePicker({ placement = "below" }: DateRangePicker
         </div>
       )}
     </>
+  );
+}
+
+/** One date from the same calendar, for forms. `value` is "YYYY-MM-DD" or "". */
+export function DatePicker({ value, onChange, className = "" }: { value: string; onChange: (day: string) => void; className?: string }) {
+  const today = useSyncExternalStore(noopSubscribe, clientToday, () => "");
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const base = view ?? `${(value || today).slice(0, 7)}-01`;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const arrow = "grid h-9 w-9 place-items-center border border-golden-blue/25 hover:bg-golden-blue/10 disabled:opacity-25";
+
+  return (
+    <div ref={box} className="relative">
+      <button
+        type="button"
+        onClick={() => {
+          setView(null);
+          setOpen(!open);
+        }}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className={`flex items-center justify-between gap-3 text-left ${className}`}
+      >
+        <span className={value ? "" : "opacity-60"}>{value ? fmt(value) : "Choose a date"}</span>
+        <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
+      </button>
+
+      {open && today && (
+        <div role="dialog" aria-label="Choose a date" className="absolute left-0 top-full z-30 mt-2 w-[min(20rem,85vw)] border border-golden-blue/20 bg-tulip-white p-4 text-golden-blue shadow-xl">
+          <div className="mb-2 flex justify-between">
+            <button type="button" aria-label="Previous month" disabled={base <= `${today.slice(0, 7)}-01`} onClick={() => setView(iso(addMonths(base, -1)))} className={arrow}>
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button type="button" aria-label="Next month" onClick={() => setView(iso(addMonths(base, 1)))} className={arrow}>
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <Month
+            first={parse(base)}
+            today={today}
+            start={value}
+            end={value}
+            shownEnd={value}
+            onPick={(day) => {
+              onChange(day);
+              setOpen(false);
+            }}
+            onHover={() => {}}
+          />
+        </div>
+      )}
+    </div>
   );
 }

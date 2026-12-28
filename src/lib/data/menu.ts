@@ -11,13 +11,14 @@ import { getArticlePages } from "./article_all";
 // Pages this site has: the fixed routes below plus one per `article_all` article (/<slug>). A CMS menu
 // entry for anything else (e.g. "Restaurant") is dropped rather than linking to a 404.
 // CMS slugs that differ from ours are aliased.
-const ROUTES = ["rooms", "facilities", "offers", "gallery", "blog", "contact"];
+const ROUTES = ["rooms", "dining", "events", "facilities", "offers", "gallery", "blog", "contact"];
 const ROUTE_ALIAS: Record<string, string> = { about: "about-us", amenities: "facilities", blogs: "blog" };
 
 /** CMS `link` ("//rooms", "/amenities", "//") -> an internal path of this site, an external URL
  *  (linktype "1"), or null when there is no such page. */
 function navHref(link: string, linktype: string, routes: Set<string>): string | null {
-  if (linktype === "1") return /^https?:\/\//.test(link) ? link : null;
+  // the CMS lets editors type "www.example.com" without a scheme; anything else non-http is refused
+  if (linktype === "1") return /^https?:\/\//i.test(link) ? link : /^www\./i.test(link) ? `https://${link}` : null;
   const [first = "", ...rest] = link.split(/[?#]/)[0].split("/").filter(Boolean);
   if (!first) return "/";
   const route = ROUTE_ALIAS[first.toLowerCase()] ?? first.toLowerCase();
@@ -28,10 +29,11 @@ function mapNav(items: unknown, routes: Set<string>): NavItem[] {
   return (Array.isArray(items) ? (items as Raw[]) : []).flatMap((item) => {
     const href = navHref(str(item.link), str(item.linktype), routes);
     if (!href) return [];
-    // Internal sub-links are bare slugs ("/deluxe-twin-room") that live under their parent ("/rooms").
+    // Internal sub-links live under their parent. The CMS writes them as "/slug", "/rooms/slug" or
+    // "/restaurant/slug", so only the last part is used.
     const children = (Array.isArray(item.subLinks) ? (item.subLinks as Raw[]) : []).flatMap((c) => {
       const external = str(c.linktype) === "1";
-      const childHref = external ? navHref(str(c.link), "1", routes) :`${href === "/" ? "" : href}/${str(c.link).replace(/^\/+/, "")}`;
+      const childHref = external ? navHref(str(c.link), "1", routes) :`${href === "/" ? "" : href}/${str(c.link).split("/").filter(Boolean).pop() ?? ""}`;
       return childHref ? [{ label: str(c.title), href: childHref, ...(external ? { external } : {}) }] : [];
     });
     const image = str(item.image);

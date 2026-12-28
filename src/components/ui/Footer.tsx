@@ -1,3 +1,4 @@
+import { Mail, Phone } from "lucide-react";
 import MenuLink from "@/components/ui/MenuLink";
 import SocialLinks from "@/components/ui/SocialLinks";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -8,6 +9,8 @@ export default async function Footer() {
   const year = new Date().getFullYear();
   const [{ name, contact, address }, menus, { social, ota }] = await Promise.all([getSiteInfo(), getMenus(), getSocial()]);
   const link = "underline-offset-4 hover:underline";
+  const iconLink = `inline-flex items-center gap-2 ${link}`;
+  const icon = "h-4 w-4 shrink-0 text-tulip-yellow";
 
   return (
     // pb-16: clear the phone bottom bar, when the CMS has one
@@ -30,13 +33,16 @@ export default async function Footer() {
             <span>
               {address.line1}, {address.city}, {address.country}
             </span>
-            <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={link}>
+            <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={iconLink}>
+              <Phone className={icon} aria-hidden="true" />
               {contact.phone}
             </a>
-            <a href={`https://wa.me/${contact.whatsapp}`} className={link}>
+            <a href={`https://wa.me/${contact.whatsapp}`} className={iconLink}>
+              <i className="fa-brands fa-whatsapp text-lg text-tulip-yellow" aria-hidden="true" />
               WhatsApp
             </a>
-            <a href={`mailto:${contact.email}`} className={`break-all ${link}`}>
+            <a href={`mailto:${contact.email}`} className={`break-all ${iconLink}`}>
+              <Mail className={icon} aria-hidden="true" />
               {contact.email}
             </a>
           </address>

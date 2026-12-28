@@ -14,6 +14,17 @@ interface TestimonialsProps {
   testimonials: Testimonial[];
 }
 
+// Two heavy comma marks: a round dot with a thick curled tail.
+function QuoteMarks({ className }: { className: string }) {
+  const mark = "M0 36C0 17 9 7 24 1c4-1.5 7 3.5 3.5 6L15 17l-.5 5A14 14 0 1 1 0 36Z";
+  return (
+    <svg viewBox="0 0 66 50" fill="currentColor" className={`absolute w-[clamp(7rem,16vw,15rem)] ${className}`}>
+      <path d={mark} />
+      <path d={mark} transform="translate(36 0)" />
+    </svg>
+  );
+}
+
 // Review slider, two columns on desktop and one on phones: stars, quote, rule, name.
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const swiper = useRef<SwiperType | null>(null);
@@ -23,10 +34,10 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
 
   return (
     <section className="theme-ivory relative isolate overflow-hidden py-24 md:py-36">
-      {/* oversized quote marks behind the whole section */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 select-none font-display text-[clamp(16rem,40vw,36rem)] leading-none text-tulip-yellow/25">
-        <span className="absolute -top-6 left-[2vw]">&ldquo;</span>
-        <span className="absolute -bottom-[0.55em] right-[2vw]">&rdquo;</span>
+      {/* oversized "66" and "99" marks behind the whole section */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 text-tulip-yellow/30">
+        <QuoteMarks className="left-[3vw] top-8" />
+        <QuoteMarks className="bottom-8 right-[3vw] rotate-180" />
       </div>
       <div className="mx-auto  px-6 lg:px-[6vw]">
         <ScrollReveal as="h2" className="section-title mb-14 text-center md:mb-20">
