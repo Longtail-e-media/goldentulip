@@ -13,7 +13,7 @@ export default async function OffersPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Special Offers" subtitle="Save On Your Stay" />
+      <Breadcrumb title="SPECIAL OFFERS" subtitle="Curated stays and exclusive value" />
       <OffersList offers={offers} />
     </main>
   );

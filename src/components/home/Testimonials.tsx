@@ -40,9 +40,12 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         <QuoteMarks className="bottom-8 right-[3vw] rotate-180" />
       </div>
       <div className="mx-auto  px-6 lg:px-[6vw]">
-        <ScrollReveal as="h2" className="section-title mb-14 text-center md:mb-20">
-          Words from our guests
-        </ScrollReveal>
+          <div className="max-w-3xl mb-20">
+            <p className="section-label mb-6">WORDS FROM OUR GUESTS</p>
+            <ScrollReveal as="h2" className="section-title leading-[1.1]! ">
+            Memorable stays, in their own words
+            </ScrollReveal>
+          </div>
 
         <Swiper
           modules={[Autoplay]}

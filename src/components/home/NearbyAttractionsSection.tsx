@@ -16,10 +16,10 @@ export default async function NearbyAttractionsSection() {
             <>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-tulip-white px-4 py-2 font-medium text-golden-blue">
                 <span className="h-2 w-2 rounded-full bg-tulip-yellow" />
-                Explore Around
+               Local Highlights
               </p>
               <ScrollReveal as="h2" className="section-title ">
-                Nearby Attractions
+                AROUND BHAIRAHAWA
               </ScrollReveal>
             </>
           }

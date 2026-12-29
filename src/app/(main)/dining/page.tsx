@@ -13,7 +13,7 @@ export default async function DiningPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Dining" subtitle="Food & Drinks" />
+      <Breadcrumb title="CULINARY EXPERIENCES" subtitle="From seasonal dining to relaxed evening drinks" />
       <DiningList dining={dining} />
     </main>
   );

@@ -11,9 +11,9 @@ export default async function LatestNews() {
     <section className="theme-ivory py-28  border-t border-golden-blue/10">
       <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="text-center mb-10 md:mb-16">
-          <p className="section-label mb-6">Latest Stories</p>
+          <p className="section-label mb-6">LATEST ARTICLES</p>
           <ScrollReveal as="h2" className="section-title">
-            From Our Blog
+           FROM OUR BLOG
           </ScrollReveal>
         </div>
 

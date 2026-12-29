@@ -72,7 +72,6 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
 
               <div className="absolute inset-x-0 bottom-0 z-20 p-6 md:p-10">
                 <p className="font-display mb-3 text-2xl italic text-tulip-yellow">Dining</p>
-                <h1 className="section-title">{dining.title}</h1>
 
                 {photos.length > 1 && (
                   <div className="mt-8 flex items-center gap-3">
@@ -131,7 +130,7 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
           </div>
 
           <div className="grid gap-8 pt-16 md:pt-24 lg:grid-cols-[1fr_2fr] lg:gap-20">
-            <h2 className="section-title h-fit text-[clamp(2.25rem,4vw,4rem)]! lg:sticky lg:top-28">About the table</h2>
+            <h1 className="section-title h-fit text-[clamp(2.25rem,4vw,4rem)]! lg:sticky lg:top-28">{dining.title}</h1>
             {/* large first letter opens the story */}
             <div
               className="cms-content subtitle min-w-0 border-t border-golden-blue/20 pt-8 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.85] md:text-lg"

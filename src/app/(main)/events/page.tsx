@@ -13,7 +13,7 @@ export default async function EventsPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Events" subtitle="Meetings & Celebrations" />
+      <Breadcrumb title="GATHERINGS & EVENTS" subtitle="Thoughtfully hosted from boardrooms to banquets" />
       <EventsList events={events} />
     </main>
   );

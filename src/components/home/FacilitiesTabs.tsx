@@ -1,4 +1,5 @@
 import PhotoFrame from "@/components/ui/PhotoFrame";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { WellnessSection, LocationHighlight } from "@/types/content";
 
 interface FacilitiesTabsProps {
@@ -11,9 +12,17 @@ export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsPr
   return (
     <section className="pt-24 md:pt-36">
       <div className="mx-auto px-6 lg:px-[5vw]">
-        <div className="mb-12 md:mb-16 max-w-4xl mx-auto text-center">
-          <h2 className="section-title text-golden-blue  mb-5">Our Services</h2>
-        </div>
+                   <div className="max-w-3xl">
+            <p className="section-label text-golden-blue-alt mb-6 flex items-center gap-4">
+              <span className="h-px w-12 bg-tulip-yellow" />
+            EXPERIENCES
+            </p>
+            <ScrollReveal as="h2" className="section-title mb-20 ">
+             Leisure, wellness, and everyday convenience
+            </ScrollReveal>
+          </div>
+
+
 
         <fieldset className="flex flex-col md:flex-row gap-3 md:h-[40rem]">
           <legend className="sr-only">{content.headline}</legend>

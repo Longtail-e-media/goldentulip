@@ -16,9 +16,9 @@ export default async function Amenities() {
       <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between mb-14 md:mb-20">
           <div className="max-w-3xl">
-            <p className="section-label mb-6">Our Services</p>
+            <p className="section-label mb-6">AT YOUR SERVICE</p>
             <ScrollReveal as="h2" className="section-title leading-[1.1]! ">
-              Comfort and care, just a call away
+             DESIGNED FOR COMFORT AND CONVENIENCE
             </ScrollReveal>
           </div>
 

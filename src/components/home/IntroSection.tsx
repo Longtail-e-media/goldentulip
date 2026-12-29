@@ -20,7 +20,7 @@ export default async function IntroSection() {
         Welcome
       </p>
 
-      <div className="mx-auto grid max-w-[88rem] items-center gap-16 px-6 lg:grid-cols-2 lg:gap-24 lg:px-[5vw]">
+      <div className="mx-auto grid max-w-[88rem] items-center gap-16 px-6 lg:grid-cols-2 lg:gap-24 lg:px-[2vw]">
         {main && (
           // the padding is the room the offset frame and the overlapping photos hang into
           <div className={`relative ${second ? "pr-[18%] pb-[22%]" : "pr-5 pb-5"}`}>

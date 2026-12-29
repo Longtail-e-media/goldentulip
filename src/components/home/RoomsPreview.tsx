@@ -15,14 +15,14 @@ export default async function RoomsPreview() {
           <div>
             <p className="section-label text-golden-blue-alt mb-6 flex items-center gap-4">
               <span className="h-px w-12 bg-tulip-yellow" />
-              Comfortable Stays
+             MODERN COMFORT IN BHAIRAHAWA
             </p>
             <ScrollReveal as="h2" className="section-title ">
-              Rooms &amp; Suites
+             ROOMS & SUITES
             </ScrollReveal>
           </div>
           <Link href="/rooms" className="btn-primary self-start md:self-auto">
-            All Rooms
+         VIEW ALL ROOMS
           </Link>
         </div>
 

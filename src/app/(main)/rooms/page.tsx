@@ -13,7 +13,7 @@ export default async function RoomsPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Rooms & Suites" subtitle="Comfortable Stays" />
+      <Breadcrumb title="ROOMS & SUITES" subtitle="Modern comfort in the heart of Bhairahawa" />
       <RoomsList rooms={rooms} />
     </main>
   );

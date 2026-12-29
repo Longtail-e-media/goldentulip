@@ -13,7 +13,7 @@ export default async function FacilitiesPage() {
 
   return (
     <main id="main-content">
-      <Breadcrumb title="Facilities" subtitle="Hotel Services" />
+      <Breadcrumb title="FACILITIES & SERVICES" subtitle="Designed for comfort, convenience, and care" />
       <FacilitiesList facilities={facilities} />
     </main>
   );
