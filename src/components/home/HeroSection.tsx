@@ -27,7 +27,7 @@ function SlideOverlay({ title, subtitle }: { title?: string; subtitle?: string }
         </p>
       )}
       <h1 className="text-white font-light tracking-tight leading-[0.95] max-w-[11ch] text-[clamp(2.75rem,7vw,7rem)]">
-        {title || "Hotel Superior Inn"}
+        {title || "Golden Tulip Bhairahawa"}
       </h1>
     </div>
   );

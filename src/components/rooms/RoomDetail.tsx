@@ -81,7 +81,7 @@ export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailPro
                 ))}
               </dl>
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-golden-blue py-4 text-center font-semibold text-tulip-white">
-                Book via WhatsApp
+                Book Now
               </a>
             </div>
           </div>

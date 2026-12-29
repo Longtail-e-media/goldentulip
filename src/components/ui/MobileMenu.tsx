@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import Link from "next/link";
 import MenuLink from "./MenuLink";
 import SocialLinks from "./SocialLinks";
 import { NavItem, SiteInfo, SocialLink } from "@/types/content";
@@ -117,9 +116,9 @@ export default function MobileMenu({ open, onClose, info, nav, social }: MobileM
             </a>
           </address>
           <SocialLinks links={social} />
-          <Link href="/rooms" onClick={onClose} className="bg-tulip-yellow py-4 text-center font-semibold text-golden-blue">
+          <a href={info.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={onClose} className="bg-tulip-yellow py-4 text-center font-semibold text-golden-blue">
             Book now
-          </Link>
+          </a>
         </aside>
       </div>
     </div>

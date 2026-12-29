@@ -23,6 +23,8 @@ export interface SiteInfo {
   favicon: string;
   /** Header logo image URL (`logo_upload`); empty when the CMS has none, and the text wordmark is used. */
   logo: string;
+  /** Booking-engine page for this hotel, hotel code included (`booking_code`). */
+  bookingUrl: string;
   contact: {
     /** First listed number - the one shown on its own. */
     phone: string;

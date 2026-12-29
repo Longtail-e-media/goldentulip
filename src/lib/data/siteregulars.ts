@@ -1,7 +1,7 @@
 // CMS endpoint: `siteregulars` - site settings: name, favicon, phones, email, WhatsApp, address, map.
 import { cache } from "react";
 import { fetchAPI } from "@/lib/api";
-import { site, contact, address } from "@/config/site";
+import { site, contact, address, links } from "@/config/site";
 import { SiteInfo } from "@/types/content";
 import { Raw, str } from "./helpers";
 
@@ -17,8 +17,8 @@ const csv = (v: unknown) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
-/** The CMS keeps one free-text address ("Kumari Marg, Jyatha-27, Thamel Kathmandu, NP"):
- *  peel off the trailing country code and the trailing city name, leave the rest as line1. */
+/** The CMS keeps one free-text address ("Thutipipal, Padsari 5, Bhairahawa, Lumbini Province, Nepal"):
+ *  cut off the country code and everything from the city on, leave the rest as line1. */
 function parseAddress(text: string): { line1: string; country: string } | null {
   let line1 = text.trim();
   if (!line1) return null;
@@ -28,8 +28,9 @@ function parseAddress(text: string): { line1: string; country: string } | null {
     country = cc[1];
     line1 = line1.slice(0, cc.index).trim();
   }
-  const suffix = ` ${address.city.toLowerCase()}`;
-  if (line1.toLowerCase().endsWith(suffix)) line1 = line1.slice(0, -suffix.length).trim();
+  // the pages print the city and country themselves, so drop them and whatever follows the city
+  const at = line1.toLowerCase().lastIndexOf(address.city.toLowerCase());
+  if (at > 0) line1 = line1.slice(0, at).trim();
   return { line1: line1.replace(/,$/, ""), country };
 }
 
@@ -43,12 +44,15 @@ export const getSiteInfo = cache(async (): Promise<SiteInfo> => {
   const email = str(raw.email_address).trim();
   const parsed = parseAddress(str(raw.fiscal_address));
   const map = str(raw.location_map).trim();
+  // the CMS value leaves out /backend/ and that address is a 404
+  const booking = str(raw.booking_code).trim().replace("/hoteltulip/result.php", "/hoteltulip/backend/result.php");
 
   return {
     name,
     shortName: name.replace(/^hotel\s+/i, "") || name,
     favicon: imageHref(raw.fav_icon),
     logo: imageHref(raw.logo_upload),
+    bookingUrl: booking.startsWith("https://") ? booking : `${links.bookingEngine}?hotel_code=${links.hotelCode}`,
     contact: {
       phone: phones[0] ?? contact.phone,
       phones: phones.length > 0 ? phones : contact.phones,

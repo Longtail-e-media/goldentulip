@@ -102,12 +102,14 @@ export default function NavbarClient({ info, quickLinks, nav, social }: NavbarCl
             )}
           </Link>
 
-          <Link
-            href="/rooms"
+          <a
+            href={info.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="justify-self-end whitespace-nowrap border border-current px-4 py-2.5 font-semibold hover:border-tulip-yellow hover:bg-tulip-yellow hover:text-golden-blue md:px-7"
           >
             Book now
-          </Link>
+          </a>
         </div>
       </header>
 

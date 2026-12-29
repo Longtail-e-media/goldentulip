@@ -32,18 +32,18 @@ export default async function Home() {
     <main id="main-content" className="flex flex-col">
       <HeroSection slideshow={slideshow} />
       <IntroSection />
-      {/* <ExperienceMarquee /> */}
       <RoomsPreview />
       {feature && (
         <FacilitiesTabs
-          content={{ tagline: feature.subtitle, headline: feature.title }}
-          highlights={rest}
+        content={{ tagline: feature.subtitle, headline: feature.title }}
+        highlights={rest}
         />
       )}
       <Amenities />
       <NearbyAttractionsSection />
       <Testimonials testimonials={testimonials} />
-      {/* <LatestNews /> */}
+      <LatestNews />
+      <ExperienceMarquee />
     </main>
   );
 }

@@ -5,7 +5,7 @@
 @font-face { font-family: "Metric"; src: url("/fonts/metric-medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 
 /* ============================================================
-   DESIGN SYSTEM — Hotel Superior Inn
+   DESIGN SYSTEM — Golden Tulip
    Warm heritage aesthetic: cream + bronze + maroon, serif display type
    ============================================================ */
 
@@ -163,15 +163,6 @@ body {
   }
 }
 
-@keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Under-construction holding page */
 @keyframes ucDrift {
   from {
@@ -243,9 +234,6 @@ body {
     will-change: auto;
   }
   .scroll-indicator,
-  .marquee-track {
-    animation: none;
-  }
   .fill-reveal {
     color: var(--brand-charcoal) !important;
   }
@@ -552,16 +540,6 @@ font-size: clamp(1.875rem, 1.4063rem + 1.875vw,3rem);
 }
 .border-brand-divider {
   border-color: var(--brand-divider);
-}
-
-/* Infinite marquee strip (experience/amenity highlight cards) */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 40s linear infinite;
-}
-.marquee-track:hover {
-  animation-play-state: paused;
 }
 
 /* Parallax section image */

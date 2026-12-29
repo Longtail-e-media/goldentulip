@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import type lightGalleryType from "lightgallery";
+import useLightGallery from "@/components/ui/useLightGallery";
 import { GalleryImage } from "@/types/content";
-
-import "lightgallery/css/lightgallery.css";
-import "lightgallery/css/lg-zoom.css";
-import "lightgallery/css/lg-thumbnail.css";
 
 interface GalleryGridProps {
   images: GalleryImage[];
@@ -18,40 +14,14 @@ export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
   const images = useMemo(() => allImages.filter((i) => i.src), [allImages]);
   const categories = useMemo(() => ["All", ...Array.from(new Set(images.map((i) => i.category)))], [images]);
   const [activeCategory, setActiveCategory] = useState("All");
-  const grid = useRef<HTMLDivElement>(null);
-  const lightbox = useRef<ReturnType<typeof lightGalleryType> | null>(null);
+  const { container, refresh } = useLightGallery<HTMLDivElement>();
 
   const filtered = activeCategory === "All" ? images : images.filter((i) => i.category === activeCategory);
 
-  useEffect(() => {
-    const element = grid.current;
-    if (!element) return;
-    let cancelled = false;
-    // loaded in the browser only: the library touches `window`
-    Promise.all([
-      import("lightgallery"),
-      import("lightgallery/plugins/zoom"),
-      import("lightgallery/plugins/thumbnail"),
-    ]).then(([{ default: lightGallery }, { default: zoom }, { default: thumbnail }]) => {
-      if (cancelled) return;
-      lightbox.current = lightGallery(element, {
-        selector: "a",
-        plugins: [zoom, thumbnail],
-        speed: 400,
-        download: false,
-      });
-    });
-    return () => {
-      cancelled = true;
-      lightbox.current?.destroy();
-      lightbox.current = null;
-    };
-  }, []);
-
   // the lightbox shows only what the filter shows
   useEffect(() => {
-    lightbox.current?.refresh();
-  }, [activeCategory]);
+    refresh();
+  }, [activeCategory, refresh]);
 
   // Isotope-style filtering with the native View Transitions API: tiles that stay glide to their new
   // place, the rest scale in or out. Older browsers and reduced-motion users get an instant switch.
@@ -89,7 +59,7 @@ export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
           ))}
         </div>
 
-        <div ref={grid} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+        <div ref={container} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
           {filtered.map((img) => (
             <a
               // the key and transition name follow the photo, not its position in the filtered list
@@ -101,7 +71,7 @@ export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
               onLoadCapture={(e) => {
                 const photo = e.target as HTMLImageElement;
                 e.currentTarget.dataset.lgSize = `${photo.naturalWidth}-${photo.naturalHeight}`;
-                lightbox.current?.refresh();
+                refresh();
               }}
               className="img-zoom relative aspect-4/5 overflow-hidden block bg-mist-deep"
             >

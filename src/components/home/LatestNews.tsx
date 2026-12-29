@@ -9,10 +9,10 @@ export default async function LatestNews() {
 
   return (
     <section className="theme-ivory py-28 md:py-44 border-t border-golden-blue/10">
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-[9vw]">
+      <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="text-center mb-16 md:mb-28">
           <p className="section-label mb-6">Latest Stories</p>
-          <ScrollReveal as="h2" className="section-title text-[clamp(3rem,9vw,9rem)]!">
+          <ScrollReveal as="h2" className="section-title">
             From Our Blog
           </ScrollReveal>
         </div>
@@ -33,7 +33,7 @@ export default async function LatestNews() {
                 <p className="section-label text-base! opacity-60 mb-3">
                   {new Date(post.date).toLocaleDateString("en-US", { day: "2-digit", month: "short", year: "numeric" })}
                 </p>
-                <h3 className="display-caps text-[clamp(1.6rem,2.3vw,2.2rem)] mb-4">
+                <h3 className="display-caps text-xl leading-7! mb-4">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
                 <p className="text-base opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>

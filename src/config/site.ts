@@ -17,17 +17,17 @@ import { NavItem } from "@/types/content";
 /** Canonical public origin (no trailing slash). Driven by env so staging/prod
  *  differ without code edits; the literal below is only a build-time fallback. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hotelsuperiorinn.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mayurstay.com/hoteltulip"
 ).replace(/\/$/, "");
 
 export const site = {
-  name: "Hotel Superior Inn",
-  shortName: "Superior Inn",
+  name: "Golden Tulip Bhairahawa",
+  shortName: "Golden Tulip",
   /** Appended to the (CMS) name to form the default page title. */
-  tagline: "Comfortable Stays, Warm Hospitality",
+  tagline: "Modern Comfort, Local Charm",
   description:
-    "Hotel Superior Inn offers comfortable rooms, attentive service, and easy access to everything nearby. Book your stay with us today.",
-  keywords: "Hotel Superior Inn, hotel, accommodation, rooms, comfortable stay",
+    "Golden Tulip Bhairahawa is a 4-star hotel in Padsari, near Gautam Buddha International Airport and Lumbini, with rooms and suites, dining, event halls, a pool, spa and fitness centre.",
+  keywords: "Golden Tulip Bhairahawa, hotel in Bhairahawa, hotel near Lumbini, Gautam Buddha International Airport hotel, event hall Bhairahawa",
   locale: "en_US",
   /** Schema.org @type(s) describing the business. */
   schemaType: ["Hotel", "LodgingBusiness"] as readonly string[],
@@ -35,24 +35,24 @@ export const site = {
 
 export const contact = {
   /** Human-readable, shown in the UI. */
-  phone: "+977 9851409770",
-  phones: ["+977 9851409770"],
+  phone: "+977 9801773600",
+  phones: ["+977 9801773600", "+977 71 591100"],
   /** Digits only, for https://wa.me/<number>. */
-  whatsapp: "9779851409770",
-  email: "info@hotelsuperiorinn.com",
+  whatsapp: "9779801773600",
+  email: "gm@goldentulipbhairahawanepal.com",
 };
 
 /** Physical location — feeds PostalAddress JSON-LD. The CMS holds one free-text address, so
  *  city/region/postal code stay here and only line1 + country are overridden from it. */
 export const address = {
-  line1: "Kumari Marg, Jyatha-27, Thamel",
-  city: "Kathmandu",
-  region: "Bagmati Province",
+  line1: "Thutipipal, Padsari 5",
+  city: "Bhairahawa",
+  region: "Lumbini Province",
   postalCode: "",
   /** ISO 3166-1 alpha-2. */
   country: "NP",
-  mapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.09600005249!2d85.30874057525405!3d27.714322076178558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb18fd044c7003%3A0x5cc5047ff9f2f160!2sThamel%20Marg%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1783495423205!5m2!1sen!2snp",
+  // a name search, not a pinned place: replace with the hotel's own "Embed a map" link
+  mapEmbedUrl: "https://www.google.com/maps?q=Golden+Tulip+Bhairahawa,+Padsari,+Nepal&output=embed",
   /** Set once known — omitted from JSON-LD GeoCoordinates while null. */
   geo: null as { latitude: number; longitude: number } | null,
 };
@@ -63,7 +63,7 @@ export const business = {
   currency: "USD",
   checkinTime: "14:00",
   checkoutTime: "12:00",
-  amenities: ["Free Wi-Fi", "Restaurant", "Room Service", "24-Hour Front Desk"],
+  amenities: ["Free Wi-Fi", "Restaurant", "Bar", "Swimming Pool", "Spa", "Fitness Centre", "Event Halls", "Room Service", "24-Hour Front Desk"],
   /**
    * Aggregate review rating for rich results.
    * ⚠ Only set this once it reflects REAL, visible reviews — fabricated or
@@ -82,11 +82,11 @@ export const business = {
 
 export const links = {
   /** Booking-engine page on the PHP backend. It loads Rojai's script, which reads `hotel_code`,
-   *  `hotel_check_in` and `hotel_check_out` from the URL. The old siteregulars.booking_code value
-   *  (.../hotelsuperiorinn/result.php) returns 404 - the page lives under /backend/. */
-  bookingEngine: "https://www.mayurstay.com/hotelsuperiorinn/backend/result.php",
-  /** metadata.booking.hotel_code - sent as a hidden field because a GET form drops any ?query in `action`. */
-  hotelCode: "VPiOy21",
+   *  `hotel_check_in` and `hotel_check_out` from the URL. The CMS's siteregulars.booking_code value
+   *  (.../hoteltulip/result.php) returns 404 - the page lives under /backend/. */
+  bookingEngine: "https://www.mayurstay.com/hoteltulip/backend/result.php",
+  /** From siteregulars.booking_code - sent as a hidden field because a GET form drops any ?query in `action`. */
+  hotelCode: "YAwleg9",
 };
 
 // Fallback menus, used only when the CMS `menu` endpoint is unreachable or empty (see getMenus).
@@ -104,12 +104,15 @@ export const mainNav: NavItem[] = [
     label: "Rooms",
     href: "/rooms",
     children: [
-      { label: "Deluxe Twin Room", href: "/rooms/deluxe-twin-room" },
-      { label: "Deluxe Triple Room", href: "/rooms/deluxe-triple-room" },
-      { label: "Superior Deluxe Room", href: "/rooms/superior-deluxe-room" },
-      { label: "Deluxe Family Room", href: "/rooms/deluxe-family-room" },
+      { label: "Superior Twin Room", href: "/rooms/superior-twin-room" },
+      { label: "Superior Double Room", href: "/rooms/superior-double-room" },
+      { label: "Deluxe Pool View Room", href: "/rooms/deluxe-pool-view-room" },
+      { label: "Executive Suite Room", href: "/rooms/executive-suite-room" },
+      { label: "Presidential Suite", href: "/rooms/presidential-suite" },
     ],
   },
+  { label: "Dining & Bar", href: "/dining" },
+  { label: "Meeting & Event", href: "/events" },
   { label: "Facilities", href: "/facilities" },
   { label: "Offers", href: "/offers" },
   { label: "Gallery", href: "/gallery" },
