@@ -31,7 +31,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
   const room = await findRoomBySlug(slug);
   if (!room) notFound();
 
-  const [allRooms, { contact }] = await Promise.all([getRooms(), getSiteInfo()]);
+  const [allRooms, { bookingUrl }] = await Promise.all([getRooms(), getSiteInfo()]);
   const otherRooms = allRooms.filter((r) => r.slug !== slug).slice(0, 3);
 
   return (
@@ -46,7 +46,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
           buildRoomSchema(room, `/rooms/${slug}`),
         ]}
       />
-      <RoomDetail room={room} otherRooms={otherRooms} whatsapp={contact.whatsapp} />
+      <RoomDetail room={room} otherRooms={otherRooms} bookingUrl={bookingUrl} />
     </main>
   );
 }

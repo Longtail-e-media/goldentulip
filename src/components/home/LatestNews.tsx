@@ -8,9 +8,9 @@ export default async function LatestNews() {
   if (posts.length === 0) return null;
 
   return (
-    <section className="theme-ivory py-28 md:py-44 border-t border-golden-blue/10">
+    <section className="theme-ivory py-28  border-t border-golden-blue/10">
       <div className="mx-auto px-6 lg:px-[5vw]">
-        <div className="text-center mb-16 md:mb-28">
+        <div className="text-center mb-10 md:mb-16">
           <p className="section-label mb-6">Latest Stories</p>
           <ScrollReveal as="h2" className="section-title">
             From Our Blog
@@ -36,8 +36,8 @@ export default async function LatestNews() {
                 <h3 className="display-caps text-xl leading-7! mb-4">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
-                <p className="text-base opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
-                <Link href={`/blog/${post.slug}`} className="btn-secondary">
+                <p className=" mb-5 line-clamp-3">{post.excerpt}</p>
+                <Link href={`/blog/${post.slug}`} className="btn-secondary text-sm!">
                   Read More
                 </Link>
               </div>

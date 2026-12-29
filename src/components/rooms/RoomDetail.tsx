@@ -10,20 +10,16 @@ import { Room } from "@/types/content";
 interface RoomDetailProps {
   room: Room;
   otherRooms: Room[];
-  /** Digits only (from the CMS), for the wa.me link. */
-  whatsapp: string;
+  /** Booking-engine page (from the CMS `booking_code`). */
+  bookingUrl: string;
 }
 
 // Calm, compact room page: photo viewer beside the booking facts, then story and amenities. Nothing moves on its own.
-export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailProps) {
-  const whatsappHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-    `Hi, I'd like to book the ${room.title}.`
-  )}`;
+export default function RoomDetail({ room, otherRooms, bookingUrl }: RoomDetailProps) {
   const [active, setActive] = useState(0);
   const facts = [
-    { label: "Size", value: room.size },
-    { label: "Guests", value: room.capacity },
-    { label: "Beds", value: room.beds },
+    { label: "Occupancy", value: room.occupancy },
+    { label: "Room Size", value: room.rooms_Size },
   ].filter((fact) => fact.value);
 
   return (
@@ -80,7 +76,7 @@ export default function RoomDetail({ room, otherRooms, whatsapp }: RoomDetailPro
                   </div>
                 ))}
               </dl>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-golden-blue py-4 text-center font-semibold text-tulip-white">
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-8 block bg-golden-blue py-4 text-center font-semibold text-tulip-white">
                 Book Now
               </a>
             </div>

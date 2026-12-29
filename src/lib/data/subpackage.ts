@@ -32,6 +32,8 @@ function mapRoom(raw: Raw): Room {
     images: imageList(raw),
     price: num(raw.price),
     size: raw.size ? str(raw.size) : "",
+    rooms_Size: str(raw.rooms_Size),
+    occupancy: str(raw.occupancy),
     capacity: num(raw.occupancy) || capacity,
     beds,
     summary: excerpt(str(raw.description)),
@@ -94,8 +96,8 @@ function mapEvent(raw: Raw): EventHall {
       { label: "Theatre", value: str(raw.theater) },
       { label: "Classroom", value: str(raw.class_room_style) },
       { label: "U shape", value: str(raw.u_shape) },
-      { label: "Round table", value: str(raw.round_table) },
-      { label: "Cover", value: str(raw.cover) },
+      { label: "Reception", value: str(raw.round_table) },
+      { label: "Pre-function", value: str(raw.cover) },
     ].filter((setup) => setup.value),
   };
 }

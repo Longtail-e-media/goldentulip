@@ -12,8 +12,7 @@ export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsPr
     <section className="pt-24 md:pt-36">
       <div className="mx-auto px-6 lg:px-[5vw]">
         <div className="mb-12 md:mb-16 max-w-4xl mx-auto text-center">
-          <h2 className="section-title text-golden-blue  mb-5">{content.headline}</h2>
-          <p className="font-display italic text-2xl text-golden-blue-alt">{content.tagline}</p>
+          <h2 className="section-title text-golden-blue  mb-5">Our Services</h2>
         </div>
 
         <fieldset className="flex flex-col md:flex-row gap-3 md:h-[40rem]">

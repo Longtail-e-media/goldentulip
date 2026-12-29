@@ -30,7 +30,7 @@ export default function BlogList({ posts }: BlogListProps) {
               <h2 className="display-caps text-xl! mb-4 font-semibold!">
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
-              <p className="text-lg opacity-65 mb-5 line-clamp-3">{post.excerpt}</p>
+              <p className="text-lg  mb-5 line-clamp-3">{post.excerpt}</p>
               <Link href={`/blog/${post.slug}`} className="btn-secondary text-sm!">
                 Read More
               </Link>

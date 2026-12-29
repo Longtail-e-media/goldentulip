@@ -36,7 +36,7 @@ export default function EventDetail({ event, whatsapp }: EventDetailProps) {
 
         <div className="grid gap-12 pt-12 md:pt-16 lg:grid-cols-[1fr_22rem] lg:gap-20">
           <div className="min-w-0">
-            <h1 className="section-title mb-8 text-[clamp(2.5rem,5vw,4.5rem)]!">{event.title}</h1>
+            <h1 className="section-title mb-8">{event.title}</h1>
             <div className="cms-content subtitle md:text-lg" dangerouslySetInnerHTML={{ __html: event.description }} />
 
             {event.setups.length > 0 && (

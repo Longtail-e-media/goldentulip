@@ -50,8 +50,8 @@ export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
               key={cat}
               onClick={() => filterBy(cat)}
               aria-pressed={activeCategory === cat}
-              className={`display-caps text-[1.4rem] transition-opacity ${
-                activeCategory === cat ? "underline underline-offset-[0.3em] decoration-1" : "opacity-45 hover:opacity-100"
+              className={`display-caps text-[1.4rem] underline underline-offset-[0.3em] decoration-1 transition-all duration-500 ease-out ${
+                activeCategory === cat ? "decoration-current" : "decoration-transparent opacity-45 hover:opacity-100"
               }`}
             >
               {cat}
@@ -73,7 +73,7 @@ export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
                 e.currentTarget.dataset.lgSize = `${photo.naturalWidth}-${photo.naturalHeight}`;
                 refresh();
               }}
-              className="img-zoom relative aspect-4/5 overflow-hidden block bg-mist-deep"
+              className="img-zoom relative aspect-4/3 overflow-hidden block bg-mist-deep"
             >
               <Image src={img.src} alt={img.title} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
             </a>

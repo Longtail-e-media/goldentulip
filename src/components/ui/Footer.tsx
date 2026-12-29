@@ -8,7 +8,7 @@ import { getMenus, getSiteInfo, getSocial } from "@/lib/data";
 export default async function Footer() {
   const year = new Date().getFullYear();
   const [{ name, contact, address }, menus, { social, ota }] = await Promise.all([getSiteInfo(), getMenus(), getSocial()]);
-  const link = "underline-offset-4 hover:underline";
+  const link = "underline underline-offset-4 decoration-transparent transition-colors duration-300 hover:decoration-current";
   const iconLink = `inline-flex items-center gap-2 ${link}`;
   const icon = "h-4 w-4 shrink-0 text-tulip-yellow";
 

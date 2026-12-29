@@ -68,6 +68,8 @@ export interface Room {
   images: string[];
   price: number;
   size: string;
+  rooms_Size: string;
+  occupancy: string;
   capacity: number;
   beds: number;
   summary: string;
@@ -169,6 +171,8 @@ export interface NearbyAttraction {
 }
 
 export interface GalleryImage {
+  /** CMS group the photo belongs to, e.g. "Home Page" or "Inner Page". */
+  group: string;
   src: string;
   category: string;
   title: string;

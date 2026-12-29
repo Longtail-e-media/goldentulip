@@ -34,9 +34,9 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
   };
   const control = "grid h-11 w-11 place-items-center border border-tulip-white/40 transition-colors hover:bg-tulip-yellow hover:border-tulip-yellow hover:text-golden-blue";
   const meals = [
-    { label: "Breakfast", time: dining.breakfast },
-    { label: "Lunch", time: dining.lunch },
-    { label: "Dinner", time: dining.dinner },
+    { label: "Opening Time", time: dining.breakfast },
+    { label: "Dining Offer,", time: dining.lunch },
+    { label: "Area", time: dining.dinner },
   ].filter((meal) => meal.time);
 
   return (
@@ -72,7 +72,7 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
 
               <div className="absolute inset-x-0 bottom-0 z-20 p-6 md:p-10">
                 <p className="font-display mb-3 text-2xl italic text-tulip-yellow">Dining</p>
-                <h1 className="section-title text-[clamp(2.5rem,6vw,6rem)]!">{dining.title}</h1>
+                <h1 className="section-title">{dining.title}</h1>
 
                 {photos.length > 1 && (
                   <div className="mt-8 flex items-center gap-3">
@@ -106,7 +106,7 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
                       {meals.map((meal) => (
                         <div key={meal.label} className="py-4">
                           <dt className="mb-1 text-base opacity-75">{meal.label}</dt>
-                          <dd className="display-caps text-3xl">{meal.time}</dd>
+                          <dd className="text-lg!">{meal.time}</dd>
                         </div>
                       ))}
                     </dl>

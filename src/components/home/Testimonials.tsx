@@ -66,7 +66,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                     ))}
                   </div>
                 )}
-                <blockquote className="mb-8  text-xl leading-relaxed">
+                <blockquote tabIndex={0} className="mb-8 max-h-56 overflow-y-auto pr-3 [scrollbar-width:thin] [scrollbar-color:var(--color-golden-blue)_transparent] text-xl leading-relaxed">
                   {t.content.replace(/^["'“”\s]+|["'“”\s]+$/g, "")}
                 </blockquote>
                 <figcaption className="mt-auto border-t border-golden-blue/20 pt-5">

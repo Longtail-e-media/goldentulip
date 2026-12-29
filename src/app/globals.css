@@ -640,12 +640,12 @@ font-size: clamp(1.875rem, 1.4063rem + 1.875vw,3rem);
   display: none;
 }
 ::view-transition-group(.gallery-item) {
-  animation-duration: 0.5s;
+  animation-duration: 0.7s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 ::view-transition-new(.gallery-item):only-child {
-  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: scaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 ::view-transition-old(.gallery-item):only-child {
-  animation: scaleIn 0.3s ease reverse both;
+  animation: scaleIn 0.45s ease reverse both;
 }
