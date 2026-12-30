@@ -7,7 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import ReCAPTCHA from "react-google-recaptcha";
-import { Check, X } from "lucide-react";
+import { Check, Minus, Plus, X } from "lucide-react";
 import { SITE_URL } from "@/config/site";
 import { DatePicker } from "@/components/ui/DateRangePicker";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -62,6 +62,8 @@ const groups: { title: string; inputs: Input[] }[] = [
 const box =
   "mt-1 w-full border-b-2 border-transparent bg-mist px-4 py-3 outline-none transition-colors focus:border-tulip-yellow-dim focus:bg-mist-deep aria-invalid:border-red-700";
 
+const step = "grid w-12 shrink-0 place-items-center bg-mist transition-colors hover:bg-golden-blue hover:text-tulip-white";
+
 const star = <span aria-hidden="true" className="text-red-700"> *</span>;
 
 function EnquiryForm({ hallName }: { hallName: string }) {
@@ -73,8 +75,10 @@ function EnquiryForm({ hallName }: { hallName: string }) {
     control,
     handleSubmit,
     reset,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema), mode: "onTouched", defaultValues: { event_date: "" } });
+  } = useForm<FormValues>({ resolver: zodResolver(schema), mode: "onTouched", defaultValues: { event_date: "", pax: "1" } });
 
   const thanks = useRef<HTMLDivElement>(null);
 
@@ -110,6 +114,9 @@ function EnquiryForm({ hallName }: { hallName: string }) {
     setAttempt((n) => n + 1);
   };
 
+  const addGuests = (by: number) =>
+    setValue("pax", String(Math.max(1, Math.trunc(Number(getValues("pax")) || 0) + by)), { shouldValidate: true });
+
   const error = (name: keyof FormValues) =>
     errors[name] && (
       <span role="alert" className="mt-1 block text-red-700">
@@ -135,6 +142,33 @@ function EnquiryForm({ hallName }: { hallName: string }) {
                   control={control}
                   render={({ field }) => <DatePicker value={field.value ?? ""} onChange={field.onChange} className={`${box} w-full`} />}
                 />
+                {error(input.name)}
+              </div>
+            ) : input.type === "number" ? (
+              // not a <label>: it would forward clicks on its text to the first button
+              <div key={input.name}>
+                <label htmlFor={`enquiry-${input.name}`}>
+                  {input.label}
+                  {star}
+                </label>
+                <div className="mt-1 flex gap-1">
+                  <button type="button" aria-label="Remove a guest" onClick={() => addGuests(-1)} className={step}>
+                    <Minus className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <input
+                    id={`enquiry-${input.name}`}
+                    type="number"
+                    min={1}
+                    {...register(input.name)}
+                    aria-required
+                    aria-invalid={!!errors[input.name]}
+                    // the -/+ buttons replace the browser's spinner arrows
+                    className={`${box} mt-0! min-w-0 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+                  />
+                  <button type="button" aria-label="Add a guest" onClick={() => addGuests(1)} className={step}>
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
                 {error(input.name)}
               </div>
             ) : (
