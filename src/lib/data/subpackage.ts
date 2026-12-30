@@ -12,6 +12,14 @@ function flattenAmenities(raw: unknown): string[] {
   });
 }
 
+function amenityIcons(raw: unknown): Record<string, string> {
+  return Object.fromEntries(
+    groupItems(Array.isArray(raw) ? (raw as Raw[]) : [])
+      .filter((item) => str(item.img))
+      .map((item) => [str(item.title), str(item.img)])
+  );
+}
+
 /** Rough capacity/beds guess from the real room-type naming convention
  *  (Twin/Triple/Family) — the CMS's subpackage model doesn't expose
  *  explicit capacity/beds fields for rooms. */
@@ -39,6 +47,7 @@ function mapRoom(raw: Raw): Room {
     summary: excerpt(str(raw.description)),
     description: str(raw.description),
     amenities: flattenAmenities(raw.amenities),
+    amenityIcons: amenityIcons(raw.amenities),
   };
 }
 

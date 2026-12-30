@@ -20,7 +20,7 @@ export default function BlogDetail({ post, recentPosts }: BlogDetailProps) {
         <div className="mx-auto px-6 lg:px-[5vw] grid  gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
           {/* share rail: right of the story on desktop, below it on phones */}
           <aside className="order-last h-fit border-t border-golden-blue/15 pt-6 lg:sticky lg:top-28">
-            <p className="mb-3 opacity-70">Share this story</p>
+            <p className="mb-3 opacity-70">Share this Post</p>
             <a href={shareHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-[#1877f2] px-5 py-3 font-semibold text-white">
               <i className="fa-brands fa-facebook-f" aria-hidden="true" />
               Facebook

@@ -310,7 +310,7 @@ font-size: clamp(1.875rem, 1.4063rem + 1.875vw,3rem);
 /* Tiny wide uppercase label — the reference's "THE CONCEPT" / "SCROLL" / "BOOK A CALL" role */
 .section-label {
   font-size: 1rem;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   font-weight: 600;
   line-height: 1.4;

@@ -31,7 +31,7 @@ export default function OffersList({ offers }: OffersListProps) {
 
               <div className="relative flex w-full flex-col gap-5 p-6">
                 <div className="min-w-0">
-                  <p className="font-display mb-2 text-xl italic text-tulip-yellow">
+                  <p className="mb-2 text-xl itali text-tulip-yellow">
                     {offer.featured ? "Hot deal, " : ""}
                     {formatDate(offer.startDate)} to {formatDate(offer.endDate)}
                   </p>

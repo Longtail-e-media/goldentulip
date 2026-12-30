@@ -92,10 +92,14 @@ export default function RoomDetail({ room, otherRooms, bookingUrl }: RoomDetailP
           {room.amenities.length > 0 && (
             <div className="mt-12">
               <h2 className="display-caps mb-6 text-3xl">Amenities</h2>
-              <ul className="list-unstyled grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <ul className="list-unstyled grid grid-cols-2 border-l border-t border-golden-blue/15 sm:grid-cols-3">
                 {room.amenities.map((amenity) => (
-                  <li key={amenity} className="flex items-center gap-3">
-                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <li key={amenity} className="flex flex-col justify-between gap-4 border-b border-r border-golden-blue/15 p-4 leading-snug md:p-5">
+                    {room.amenityIcons[amenity] ? (
+                      <Image src={room.amenityIcons[amenity]} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+                    ) : (
+                      <Check className="h-9 w-9 p-2" aria-hidden="true" />
+                    )}
                     {amenity}
                   </li>
                 ))}

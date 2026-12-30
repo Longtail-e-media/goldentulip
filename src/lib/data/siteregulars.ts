@@ -62,6 +62,11 @@ export const getSiteInfo = cache(async (): Promise<SiteInfo> => {
     address: {
       ...address,
       ...parsed,
+      // "Open the map" link. An embed URL only works inside an iframe, so that and junk ("#") get a search.
+      mapUrl:
+        /^https?:\/\//i.test(map) && !map.includes("/maps/embed")
+          ? map
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${parsed?.line1 ?? address.line1}, ${address.city}`)}`,
       // Only a Google Maps embed may end up in an <iframe src>.
       mapEmbedUrl: map.startsWith("https://www.google.com/maps/embed") ? map : address.mapEmbedUrl,
     },

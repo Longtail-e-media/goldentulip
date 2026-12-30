@@ -16,6 +16,7 @@ function attractionsFromArticle(html: string): NearbyAttraction[] {
     image: imgs[i],
     distance: "", // the CMS article has no distances
     description: excerpt(h[2], 110),
+    content: `<p>${h[2]}</p>`,
   }));
 }
 
@@ -27,7 +28,7 @@ export async function getNearbyAttractions(): Promise<NearbyAttraction[]> {
       title: str(raw.title),
       image: imageUrl(raw.image),
       distance: str(raw.distance).replace(/\s*km$/i, " km"), // the CMS mixes "1.6km" / "6.1 Km" / "2.8 km"
-      // `content` is empty in the CMS; the short text lives in `subtitle`.
+      content: str(raw.content),
       description: stripHtml(str(raw.content) || str(raw.subtitle) || str(raw.description)),
       mapUrl: /^https?:\/\//i.test(str(raw.map_url)) ? str(raw.map_url) : "",
     }));

@@ -19,6 +19,7 @@
 //   siteregulars                siteregulars.ts  getSiteInfo     (name, favicon, contact, address)
 //   menu                        menu.ts          getMenus        (header / footer / phone bar / drawer)
 //   social                      social.ts        getSocial       (social profiles + booking platforms)
+//   popup                       popup.ts        getPopupSlides
 //
 // Each function calls the live CMS (src/lib/api.ts) and maps the raw response into this project's own
 // typed shapes (Room, Facility, ...) — components never see CMS field names. There is NO static
@@ -41,3 +42,4 @@ export * from "./faq";
 export * from "./siteregulars";
 export * from "./menu";
 export * from "./social";
+export * from "./popup";

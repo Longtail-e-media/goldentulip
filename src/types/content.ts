@@ -41,6 +41,8 @@ export interface SiteInfo {
     /** ISO 3166-1 alpha-2. */
     country: string;
     mapEmbedUrl: string;
+    /** Where the footer address links to. */
+    mapUrl: string;
     geo: { latitude: number; longitude: number } | null;
   };
 }
@@ -78,6 +80,8 @@ export interface Room {
    *  headings/lists, e.g. check-in/out policy). */
   description: string;
   amenities: string[];
+  /** Icon URL per amenity title; a title the CMS gives no icon is absent. */
+  amenityIcons: Record<string, string>;
 }
 
 export interface Dining {
@@ -166,6 +170,8 @@ export interface NearbyAttraction {
   image: string;
   distance: string;
   description: string;
+  /** Rich-text HTML for the popup the title opens — see Room.description. */
+  content: string;
   /** Google Maps directions link from the CMS; absent/empty = no link. */
   mapUrl?: string;
 }
@@ -214,11 +220,11 @@ export interface HomeAbout {
   images: string[];
 }
 
-/** Content for the homepage's single scroll-driven diamond reveal (hero
- *  moment). Currently populated from one featured Facilities topic; the
- *  section that follows the reveal pulls the *other* LocationHighlight
- *  items directly (see FacilitiesTabs's `highlights` prop). */
-export interface WellnessSection {
-  tagline: string;
-  headline: string;
+export interface PopupSlide {
+  type: "image" | "video";
+  src: string;
+  title: string;
+  /** "vertical", "horizontal", anything else is square. */
+  orientation: string;
+  href?: string;
 }

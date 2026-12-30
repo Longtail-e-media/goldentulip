@@ -1,14 +1,13 @@
 import PhotoFrame from "@/components/ui/PhotoFrame";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { WellnessSection, LocationHighlight } from "@/types/content";
+import { LocationHighlight } from "@/types/content";
 
 interface FacilitiesTabsProps {
-  content: WellnessSection;
   highlights: LocationHighlight[];
 }
 
-// Dining, bar and hall as upright panels: picking one opens it wide. Radio inputs do the state, so no client JS.
-export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsProps) {
+// The CMS "why stay here" items as upright panels: picking one opens it wide. Radio inputs do the state, so no client JS.
+export default function FacilitiesTabs({ highlights }: FacilitiesTabsProps) {
   return (
     <section className="pt-24 md:pt-36">
       <div className="mx-auto px-6 lg:px-[5vw]">
@@ -25,7 +24,7 @@ export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsPr
 
 
         <fieldset className="flex flex-col md:flex-row gap-3 md:h-[40rem]">
-          <legend className="sr-only">{content.headline}</legend>
+          <legend className="sr-only">Experiences</legend>
           {highlights.map((item, i) => (
             <label
               key={item.slug}
@@ -35,7 +34,8 @@ export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsPr
                 type="radio"
                 name="venue"
                 defaultChecked={i === 0}
-                className="sr-only"
+                // a click focuses the radio and the browser scrolls to it, so it is pinned on screen; only keyboard focus puts it in the panel
+                className="fixed left-0 top-1/2 m-0 opacity-0 pointer-events-none focus-visible:absolute focus-visible:inset-0 focus-visible:h-full focus-visible:w-full"
                 aria-label={item.title}
                 aria-describedby={`venue-${item.slug}`}
               />
@@ -70,7 +70,7 @@ export default function FacilitiesTabs({ content, highlights }: FacilitiesTabsPr
                     {...(/^https?:/i.test(item.linksrc) && { target: "_blank", rel: "noopener noreferrer" })}
                     className="btn-primary-light mt-6"
                   >
-                    Visit {item.title}
+                    Explore {item.title}
                   </a>
                 )}
               </div>

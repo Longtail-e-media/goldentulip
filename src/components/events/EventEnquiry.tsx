@@ -40,18 +40,18 @@ const groups: { title: string; inputs: Input[] }[] = [
   {
     title: "About you",
     inputs: [
-      { name: "full_name", label: "Full name *" },
-      { name: "phone", label: "Phone *", type: "tel" },
-      { name: "email", label: "Email *", type: "email" },
+      { name: "full_name", label: "Full name" },
+      { name: "phone", label: "Phone", type: "tel" },
+      { name: "email", label: "Email", type: "email" },
       { name: "address", label: "Address" },
     ],
   },
   {
     title: "Your event",
     inputs: [
-      { name: "event_name", label: "Event name *", wide: true },
-      { name: "event_date", label: "Event date *", type: "date" },
-      { name: "pax", label: "Guests *", type: "number" },
+      { name: "event_name", label: "Event name", wide: true },
+      { name: "event_date", label: "Event date", type: "date" },
+      { name: "pax", label: "Guests", type: "number" },
     ],
   },
 ];
@@ -60,9 +60,12 @@ const groups: { title: string; inputs: Input[] }[] = [
 const box =
   "mt-1 w-full border-b-2 border-transparent bg-mist px-4 py-3 outline-none transition-colors focus:border-tulip-yellow-dim focus:bg-mist-deep aria-invalid:border-red-700";
 
+const star = <span aria-hidden="true" className="text-red-700"> *</span>;
+
 function EnquiryForm({ hallName }: { hallName: string }) {
   const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sent" | "failed" | "captcha">("idle");
+  const [attempt, setAttempt] = useState(0);
   const {
     register,
     handleSubmit,
@@ -78,10 +81,16 @@ function EnquiryForm({ hallName }: { hallName: string }) {
         body: JSON.stringify({ ...values, package_name: hallName, "g-recaptcha-response": token }),
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
+      // the script reports failures with HTTP 200 and {"status":"error"}
+      const data = await res.json().catch(() => null);
+      if (data?.status === "error") throw new Error(data.message);
       setStatus("sent");
     } catch (error) {
       console.error("Enquiry failed:", error);
       setStatus("failed");
+      // a token works only once: show a fresh reCAPTCHA for the retry
+      setToken(null);
+      setAttempt((n) => n + 1);
     }
   };
 
@@ -104,9 +113,11 @@ function EnquiryForm({ hallName }: { hallName: string }) {
           {group.inputs.map((input) => (
             <label key={input.name} className={`block ${input.wide ? "sm:col-span-2" : ""}`}>
               {input.label}
+              {input.name !== "address" && star}
               <input
                 type={input.type ?? "text"}
                 {...register(input.name, input.name === "phone" ? { onChange: cleanPhone } : undefined)}
+                aria-required={input.name !== "address"}
                 maxLength={input.name === "phone" ? 15 : undefined}
                 aria-invalid={!!errors[input.name]}
                 className={box}
@@ -118,7 +129,7 @@ function EnquiryForm({ hallName }: { hallName: string }) {
       ))}
 
       <fieldset>
-        <legend className="mb-2">Time *</legend>
+        <legend className="mb-2">Time{star}</legend>
         <div className="grid gap-2 sm:grid-cols-3">
           {SLOTS.map((slot) => {
             const [name, hours] = slot.split(" (");
@@ -144,7 +155,7 @@ function EnquiryForm({ hallName }: { hallName: string }) {
 
       <div>
         {SITE_KEY ? (
-          <ReCAPTCHA sitekey={SITE_KEY} onChange={setToken} />
+          <ReCAPTCHA key={attempt} sitekey={SITE_KEY} onChange={setToken} />
         ) : (
           <p role="alert">Online enquiry is not available yet. Please use WhatsApp.</p>
         )}

@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import { getSlideshow, getHighlights, getTestimonials } from "@/lib/data";
+import { getSlideshow, getHighlights, getTestimonials, getPopupSlides } from "@/lib/data";
 
+import Popup from "@/components/home/Popup";
 import HeroSection from "@/components/home/HeroSection";
 import IntroSection from "@/components/home/IntroSection";
 import ExperienceMarquee from "@/components/home/ExperienceMarquee";
@@ -20,25 +21,20 @@ export async function generateMetadata(): Promise<Metadata> {
 // Same split as the daashotel reference: server sections fetch their own data (see each
 // component); only the client components that need props are fed from here.
 export default async function Home() {
-  const [slideshow, highlights, testimonials] = await Promise.all([
+  const [slideshow, highlights, testimonials, popupSlides] = await Promise.all([
     getSlideshow(),
     getHighlights(),
     getTestimonials(),
+    getPopupSlides(),
   ]);
-  // The first highlight gets the big scroll-reveal; the rest follow as image/text rows.
-  const [feature, ...rest] = highlights;
 
   return (
     <main id="main-content" className="flex flex-col">
+      <Popup slides={popupSlides} />
       <HeroSection slideshow={slideshow} />
       <IntroSection />
       <RoomsPreview />
-      {feature && (
-        <FacilitiesTabs
-        content={{ tagline: feature.subtitle, headline: feature.title }}
-        highlights={rest}
-        />
-      )}
+      {highlights.length > 0 && <FacilitiesTabs highlights={highlights.slice(0, 4)} />}
       <Amenities />
       <NearbyAttractionsSection />
       <Testimonials testimonials={testimonials} />

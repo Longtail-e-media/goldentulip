@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { MapPin, Mail, Phone } from "lucide-react";
 import MenuLink from "@/components/ui/MenuLink";
 import SocialLinks from "@/components/ui/SocialLinks";
 import PhotoFrame from "@/components/ui/PhotoFrame";
@@ -8,7 +8,7 @@ import { getMenus, getSiteInfo, getSocial } from "@/lib/data";
 export default async function Footer() {
   const year = new Date().getFullYear();
   const [{ name, contact, address }, menus, { social, ota }] = await Promise.all([getSiteInfo(), getMenus(), getSocial()]);
-  const link = "underline underline-offset-4 decoration-transparent transition-colors duration-300 hover:decoration-current";
+  const link = " decoration-transparent transition-colors duration-300 hover:decoration-current";
   const iconLink = `inline-flex items-center gap-2 ${link}`;
   const icon = "h-4 w-4 shrink-0 text-tulip-yellow";
 
@@ -28,15 +28,19 @@ export default async function Footer() {
           <SocialLinks links={social} className="justify-center" />
         </div>
 
-        <div className="flex flex-col items-center gap-4 border-t border-white/15 py-6 lg:flex-row lg:justify-between">
-          <address className="flex flex-wrap justify-center gap-x-6 gap-y-2 not-italic opacity-80">
-            <span>
+        <div className= {`flex flex-col  gap-4 border-t border-white/15 py-6 lg:flex-row  ${ota.length == 0 ? "justify-center" : "lg:justify-between"}`}>
+          <address className="flex flex-wrap justify-center gap-x-6 gap-y-2 not-italic  ">
+            <a href={address.mapUrl} target="_blank" rel="noopener noreferrer" className={iconLink}>
+              <MapPin className={icon} aria-hidden="true" />
               {address.line1}, {address.city}, {address.country}
-            </span>
-            <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className={iconLink}>
-              <Phone className={icon} aria-hidden="true" />
-              {contact.phone}
             </a>
+            {/* mobile (contact_info) first, then the landline (landline_info) */}
+            {contact.phones.map((phone) => (
+              <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={iconLink}>
+                <Phone className={icon} aria-hidden="true" />
+                {phone}
+              </a>
+            ))}
             <a href={`https://wa.me/${contact.whatsapp}`} className={iconLink}>
               <i className="fa-brands fa-whatsapp text-lg text-tulip-yellow" aria-hidden="true" />
               WhatsApp
@@ -71,7 +75,7 @@ export default async function Footer() {
           <p>
             &copy; {year} {name}. All Rights Reserved. Developed by <a href="https://longtail.info">Longtail e-media</a>.
           </p>
-          <p>We accept: Visa, Mastercard and cash</p>
+          <p>We accept: Visa, Mastercard</p>
         </div>
       </div>
     </footer>

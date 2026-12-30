@@ -31,6 +31,8 @@ const cleanPhone = (e: React.ChangeEvent<HTMLInputElement>) => {
 const box =
   "mt-1 w-full border-b-2 border-transparent bg-mist px-4 py-3 outline-none transition-colors focus:border-tulip-yellow-dim focus:bg-mist-deep aria-invalid:border-red-700";
 
+const star = <span aria-hidden="true" className="text-red-700"> *</span>;
+
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -93,9 +95,11 @@ export default function ContactForm() {
       {fields.map((field) => (
         <label key={field.name} className={`block ${field.wide ? "sm:col-span-2" : ""}`}>
           {field.label}
+          {field.name !== "address" && star}
           <input
             type={field.type}
             {...register(field.name, field.name === "phone" ? { onChange: cleanPhone } : undefined)}
+            aria-required={field.name !== "address"}
             maxLength={field.name === "phone" ? 14 : undefined}
             aria-invalid={!!errors[field.name]}
             className={box}
@@ -105,7 +109,8 @@ export default function ContactForm() {
       ))}
       <label className="block sm:col-span-2">
         Your message
-        <textarea {...register("message")} rows={5} aria-invalid={!!errors.message} className={`${box} resize-none`} />
+        {star}
+        <textarea aria-required {...register("message")} rows={5} aria-invalid={!!errors.message} className={`${box} resize-none`} />
         {error("message")}
       </label>
       <div className="sm:col-span-2">

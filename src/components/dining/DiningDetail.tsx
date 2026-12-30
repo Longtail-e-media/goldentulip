@@ -35,7 +35,7 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
   const control = "grid h-11 w-11 place-items-center border border-tulip-white/40 transition-colors hover:bg-tulip-yellow hover:border-tulip-yellow hover:text-golden-blue";
   const meals = [
     { label: "Opening Time", time: dining.breakfast },
-    { label: "Dining Offer,", time: dining.lunch },
+    { label: "Specialty", time: dining.lunch },
     { label: "Area", time: dining.dinner },
   ].filter((meal) => meal.time);
 

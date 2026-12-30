@@ -33,7 +33,7 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
             {offer.price > 0 && (
               <p className="display-caps text-[clamp(1.75rem,2.6vw,2.5rem)] mb-6">${offer.price} <span className="section-label text-base! opacity-60">/ night</span></p>
             )}
-            <p className="subtitle opacity-80">{offer.description}</p>
+            <div className="cms-content subtitle opacity-80" dangerouslySetInnerHTML={{ __html: offer.description }} />
           </div>
 
           <div className="theme-sand p-6 md:p-10">

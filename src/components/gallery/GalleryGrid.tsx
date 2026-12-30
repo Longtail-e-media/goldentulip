@@ -11,7 +11,8 @@ interface GalleryGridProps {
 }
 
 export default function GalleryGrid({ images: allImages }: GalleryGridProps) {
-  const images = useMemo(() => allImages.filter((i) => i.src), [allImages]);
+  // the "Home Page" group only feeds the homepage, so it gets no tab (and stays out of "All")
+  const images = useMemo(() => allImages.filter((i) => i.src && i.group !== "Home Page"), [allImages]);
   const categories = useMemo(() => ["All", ...Array.from(new Set(images.map((i) => i.category)))], [images]);
   const [activeCategory, setActiveCategory] = useState("All");
   const { container, refresh } = useLightGallery<HTMLDivElement>();
