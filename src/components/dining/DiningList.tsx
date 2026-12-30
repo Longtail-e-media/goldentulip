@@ -45,9 +45,9 @@ export default function DiningList({ dining }: DiningListProps) {
               <SpecList
                 className="mt-6 border-t border-golden-blue/20 pt-6"
                 specs={[
-                  { label: "Breakfast", value: dining.breakfast },
-                  { label: "Lunch", value: dining.lunch },
-                  { label: "Dinner", value: dining.dinner },
+                  { label: "Opening Time", value: dining.breakfast },
+                  { label: "Specialty", value: dining.lunch },
+                  { label: "Area", value: dining.dinner },
                 ]}
               />
               <Link href={`/dining/${dining.slug}`} className="btn-primary mt-8">

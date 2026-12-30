@@ -5,7 +5,8 @@ import { Controller, useForm } from "react-hook-form";
 import { DatePicker } from "@/components/ui/DateRangePicker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Minus, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Minus, Plus } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { SITE_URL } from "@/config/site";
 
@@ -35,7 +36,7 @@ const stepper = "grid h-12 w-12 shrink-0 place-items-center bg-golden-blue text-
 const legend = "display-caps mb-3 flex w-full items-center gap-4 text-xl after:h-px after:flex-1 after:bg-golden-blue/20";
 
 /** `rate` is per person; an offer without one is a plain enquiry with no total or payment. */
-export default function OfferForm({ title, rate }: { title: string; rate: number }) {
+export default function OfferForm({ title, rate, endDate }: { title: string; rate: number; endDate: string }) {
   const [people, setPeople] = useState(1);
   const [payment, setPayment] = useState<"pay_now" | "pay_later">("pay_now");
   const [token, setToken] = useState<string | null>(null);
@@ -57,6 +58,13 @@ export default function OfferForm({ title, rate }: { title: string; rate: number
     paymentRef.current?.querySelector<HTMLFormElement>('form[name="hblform"]')?.submit();
   }, [paymentHtml]);
 
+  // the thank-you message fades out after 10 seconds
+  useEffect(() => {
+    if (status !== "sent") return;
+    const timer = setTimeout(() => setStatus("idle"), 10_000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
   const onSubmit = async ({ name, ...values }: FormValues) => {
     if (!token) return setStatus("captcha");
     setStatus("idle");
@@ -68,6 +76,8 @@ export default function OfferForm({ title, rate }: { title: string; rate: number
           ...values,
           fullname: name,
           offer_title: title,
+          // not shown to the visitor: the offer's end_date from the CMS
+          checkout_date: endDate,
           "g-recaptcha-response": token,
           payment_type: rate > 0 ? payment : "pay_later",
           ...(rate > 0 && {
@@ -80,13 +90,15 @@ export default function OfferForm({ title, rate }: { title: string; rate: number
           }),
         }),
       });
-      if (!res.ok) throw new Error(`Status ${res.status}`);
       const data = await res.json().catch(() => null);
+      // the script says why in `message`, e.g. a failed reCAPTCHA check
+      if (!res.ok) throw new Error(`Status ${res.status}: ${data?.message ?? "no message"}`);
       if (data?.payment_form && data?.payment_content) return setPaymentHtml(data.payment_content);
       // never report success when the visitor asked to pay and no payment page came back
       if (rate > 0 && payment === "pay_now") throw new Error("No payment form in the response");
       setStatus("sent");
       reset();
+      setPeople(1);
     } catch (error) {
       console.error("Booking failed:", error);
       setStatus("failed");
@@ -95,10 +107,6 @@ export default function OfferForm({ title, rate }: { title: string; rate: number
     setAttempt((n) => n + 1);
     setToken(null);
   };
-
-  if (status === "sent") {
-    return <p role="status">Thank you. Your enquiry has been sent and we will contact you soon.</p>;
-  }
 
   const error = (name: keyof FormValues) =>
     errors[name] && (
@@ -210,6 +218,29 @@ export default function OfferForm({ title, rate }: { title: string; rate: number
         <button type="submit" disabled={isSubmitting} className="w-full bg-golden-blue py-4 font-semibold text-tulip-white disabled:opacity-50">
           {isSubmitting ? "Processing..." : "Proceed to booking"}
         </button>
+
+        {/* always in the page, so screen readers announce the message when it arrives */}
+        <div role="status">
+          <AnimatePresence>
+          {status === "sent" && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex items-start gap-4 border-t-4 border-tulip-yellow bg-tulip-white p-5 md:p-6"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tulip-yellow text-golden-blue">
+                <Check className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="display-caps text-2xl">Thank you</p>
+                <p className="mt-2 leading-relaxed opacity-80">Your enquiry has been sent and we will contact you soon.</p>
+              </div>
+            </motion.div>
+          )}
+          </AnimatePresence>
+        </div>
       </form>
       {/* our own server's payment form */}
       {paymentHtml && <div ref={paymentRef} dangerouslySetInnerHTML={{ __html: paymentHtml }} />}

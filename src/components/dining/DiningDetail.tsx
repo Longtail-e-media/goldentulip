@@ -54,7 +54,7 @@ export default function DiningDetail({ dining, whatsapp }: DiningDetailProps) {
                 onSwiper={(s) => (slider.current = s)}
                 onSlideChange={(s) => setActive(s.activeIndex)}
                 onAutoplayTimeLeft={(_, __, left) => {
-                  if (progress.current) progress.current.style.transform = `scaleX(${1 - left})`;
+                  if (progress.current) progress.current.style.scale = `${1 - left} 1`;
                 }}
                 className="absolute! inset-0"
               >

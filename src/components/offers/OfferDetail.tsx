@@ -40,7 +40,7 @@ export default function OfferDetail({ offer, otherOffers }: OfferDetailProps) {
             <p className="section-label mb-4 opacity-70">Reserve Your Stay</p>
             <h2 className="section-title text-[clamp(2rem,3.4vw,3.25rem)]! mb-8">Interested in this offer?</h2>
 
-            <OfferForm title={offer.title} rate={offer.rate} />
+            <OfferForm title={offer.title} rate={offer.rate} endDate={offer.endDate} />
           </div>
         </div>
       </section>

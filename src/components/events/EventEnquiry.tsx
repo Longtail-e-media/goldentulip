@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
-import { useForm } from "react-hook-form";
+import { AnimatePresence, motion } from "framer-motion";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import ReCAPTCHA from "react-google-recaptcha";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { SITE_URL } from "@/config/site";
+import { DatePicker } from "@/components/ui/DateRangePicker";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 
 // Same fields and mail script as the hoteldiamond hall enquiry.
@@ -68,12 +70,25 @@ function EnquiryForm({ hallName }: { hallName: string }) {
   const [attempt, setAttempt] = useState(0);
   const {
     register,
+    control,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema), mode: "onTouched" });
+  } = useForm<FormValues>({ resolver: zodResolver(schema), mode: "onTouched", defaultValues: { event_date: "" } });
+
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // the thank-you message is scrolled into view, then fades out after 5 seconds
+  useEffect(() => {
+    if (status !== "sent") return;
+    thanks.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const timer = setTimeout(() => setStatus("idle"), 5_000);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const onSubmit = async (values: FormValues) => {
     if (!token) return setStatus("captcha");
+    setStatus("idle");
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
@@ -85,18 +100,15 @@ function EnquiryForm({ hallName }: { hallName: string }) {
       const data = await res.json().catch(() => null);
       if (data?.status === "error") throw new Error(data.message);
       setStatus("sent");
+      reset();
     } catch (error) {
       console.error("Enquiry failed:", error);
       setStatus("failed");
-      // a token works only once: show a fresh reCAPTCHA for the retry
-      setToken(null);
-      setAttempt((n) => n + 1);
     }
+    // a token works only once: show a fresh reCAPTCHA
+    setToken(null);
+    setAttempt((n) => n + 1);
   };
-
-  if (status === "sent") {
-    return <p role="status">Thank you. Your enquiry has been sent and we will get back to you soon.</p>;
-  }
 
   const error = (name: keyof FormValues) =>
     errors[name] && (
@@ -110,7 +122,22 @@ function EnquiryForm({ hallName }: { hallName: string }) {
       {groups.map((group) => (
         <fieldset key={group.title} className="grid gap-4 sm:grid-cols-2">
           <legend className="display-caps mb-4 text-2xl">{group.title}</legend>
-          {group.inputs.map((input) => (
+          {group.inputs.map((input) =>
+            input.type === "date" ? (
+              // not a <label>: it would forward clicks inside the calendar to the field's button
+              <div key={input.name} role="group" aria-labelledby={`enquiry-${input.name}`}>
+                <span id={`enquiry-${input.name}`}>
+                  {input.label}
+                  {star}
+                </span>
+                <Controller
+                  name={input.name}
+                  control={control}
+                  render={({ field }) => <DatePicker value={field.value ?? ""} onChange={field.onChange} className={`${box} w-full`} />}
+                />
+                {error(input.name)}
+              </div>
+            ) : (
             <label key={input.name} className={`block ${input.wide ? "sm:col-span-2" : ""}`}>
               {input.label}
               {input.name !== "address" && star}
@@ -124,7 +151,8 @@ function EnquiryForm({ hallName }: { hallName: string }) {
               />
               {error(input.name)}
             </label>
-          ))}
+            )
+          )}
         </fieldset>
       ))}
 
@@ -169,6 +197,29 @@ function EnquiryForm({ hallName }: { hallName: string }) {
       >
         {isSubmitting ? "Sending..." : "Send enquiry"}
       </button>
+
+      {/* always in the page, so screen readers announce the message when it arrives */}
+      <div role="status" ref={thanks}>
+        <AnimatePresence>
+          {status === "sent" && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex items-start gap-4 border-t-4 border-tulip-yellow bg-mist p-5 md:p-6"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tulip-yellow text-golden-blue">
+                <Check className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="display-caps text-2xl">Thank you</p>
+                <p className="mt-2 leading-relaxed opacity-80">Your enquiry has been sent and we will get back to you soon.</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </form>
   );
 }
